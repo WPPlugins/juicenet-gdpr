@@ -63,7 +63,8 @@ if(strlen(get_option('juicenet_gdpr_nome_sito')) <=0 || strlen(get_option('juice
 	echo "Please compile all field for show your page shortcode.";
 } else {
 	echo "Privacy policy page shortcode: [JGDPR_PRIVACY_POLICY]<br>";
-	echo "Cookie policy page shortcode: [JGDPR_COOKIE_POLICY]";
+	echo "Cookie policy page shortcode: [JGDPR_COOKIE_POLICY]<br>";
+	echo "Remember to add an acceptance flag to your contact form for the consent to the processing of personal data.<br>";
 }	
 	
 	

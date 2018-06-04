@@ -5,7 +5,7 @@ Tags: GDPR
 Requires at least: 4.0
 Tested up to: 4.9.1
 Requires PHP: 5.2.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,8 +22,11 @@ FACEBOOK LIKE BUTTON AND SOCIAL WIDGETS (FACEBOOK, INC.)
 MAILCHIMP WIDGET (THE ROCKET SCIENCE GROUP, LLC.)
 YOUTUBE VIDEO WIDGET (GOOGLE INC.)
 INSTAGRAM WIDGET (INSTAGRAM, INC.)
+Widget Google Maps (Google Inc.)
+Widget Video YouTube (Google Inc.)
 
 The plugin show an OPT IN banner on the first access to your website.
+This plugin is implemented for Juice customer websites, but if you want to use it, it's not a problem.
 
 == Installation ==
 
@@ -43,10 +46,17 @@ Please write me: fabiano@juicenet.it
 
 == Upgrade Notice ==
 
+= 1.0.1 =
+1. BUG fixing
+
 = 1.0 =
 Added plugin support
 
 == Changelog ==
+
+= 1.0.1 =
+*Release Date - 04 Jun 2018*
+1. BUG fixing
 
 = 1.0.0 =
 *Release Date - 29 May 2018*
