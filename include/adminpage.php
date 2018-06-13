@@ -24,6 +24,7 @@ function juicenet_gdpr_register_settings() { // whitelist options
   register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_email_sito' );
   register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_cookie_page' );
   register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_privacy_page' );
+  register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_show_banner' );
 }
 
 /* FORM DELLA PAGINA DI AMMINISTRAZIONE*/
@@ -44,6 +45,10 @@ function juicenet_gdpr_update_options_form() {
 				</tr>
 		       	<tr valign="top">
 		       		<td width="20%"><label>EMAIL</label></td><td width="80%"><input name="juicenet_gdpr_email_sito" type="text" id="email_sito" value="<?php echo get_option( 'juicenet_gdpr_email_sito' ); ?>" /></td>
+				</tr>
+		       	<tr valign="top">
+		       		<td width="20%"><label>SHOW BANNER</label></td><td width="80%"><input name="juicenet_gdpr_show_banner" type="checkbox" id="show_banner" <?php if( get_option( 'juicenet_gdpr_show_banner' ) == "on") echo "checked"; ?> /> 
+		       		If checked show banner on website.</td>
 				</tr>
 				<tr valign="top">
 		       		<td width="20%"><label>COOKIE PAGE PERMALINK</label></td><td width="80%"><input name="juicenet_gdpr_cookie_page" type="text" id="cookie_page" value="<?php echo get_option( 'juicenet_gdpr_cookie_page' ); ?>" /></td>
