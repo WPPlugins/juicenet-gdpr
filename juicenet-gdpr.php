@@ -8,7 +8,7 @@ Plugin Name: JuiceNet GDPR
 Plugin URI: https://www.juicenet.it/contatti/
 Description: GDPR Plugin, Limited service are available: Direct Email Marketing (DEM), Google Analytics, MailChimp, Mailing list o newsletter, Contact module,  Button +1 and social widget of Google+, social widget of Linkedin, social widget of Stumbleupon, social widget of Facebook, social widget of Pinterest, Widget Google Maps, Widget Video YouTube. Don't block cookies.
 Author: Fabiano Capobianchi
-Version: 1.0.2
+Version: 1.0.3
 Author URI: https://www.juicenet.it/
 License: GPLv2 or later
 Text Domain: juicenet-gdpr
