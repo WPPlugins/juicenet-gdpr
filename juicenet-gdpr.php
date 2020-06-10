@@ -8,7 +8,7 @@ Plugin Name: JuiceNet GDPR
 Plugin URI: https://www.juicenet.it/contatti/
 Description: GDPR Plugin, Limited service are available: Direct Email Marketing (DEM), Google Analytics, MailChimp, Mailing list o newsletter, Contact module,  Button +1 and social widget of Google+, social widget of Linkedin, social widget of Stumbleupon, social widget of Facebook, social widget of Pinterest, Widget Google Maps, Widget Video YouTube. Don't block cookies.
 Author: Fabiano Capobianchi
-Version: 1.1.1
+Version: 1.1.2
 Author URI: https://www.juicenet.it/
 License: GPLv2 or later
 Text Domain: juicenet-gdpr
@@ -97,7 +97,7 @@ window.addEventListener("load", function(){
 			link: '<?php echo get_option('juicenet_gdpr_testo_link'); ?>',
 			href: '<?php echo get_site_url()."/".get_option('juicenet_gdpr_cookie_page'); ?>',
 			close: '&#x274c;',
-			target: '<?php if( get_option('juicenet_gdpr_link_blank') == "on") echo "_blank"; else { echo _self; }?>',	
+			target: '<?php if( get_option('juicenet_gdpr_link_blank') == "on") echo "_blank"; else { echo "_self"; }?>',	
 		},
 		"revokeBtn":'<div class="cc-revoke {{classes}}"></div>',	
 		"animateRevokable": false,
@@ -108,7 +108,9 @@ window.addEventListener("load", function(){
 					if(document.getElementsByTagName("iframe").length){
 						var y =  document.getElementsByTagName("iframe");
 						for (var i = 0; i < y.length; i++) {
-							y[i].src = y[i].dataset.src;
+							if(y[i].src.indexOf("recaptcha") === -1){
+								y[i].src = y[i].dataset.src;
+							}
 						}						
 					}
 				break;
@@ -121,7 +123,9 @@ window.addEventListener("load", function(){
 					if(document.getElementsByTagName("iframe").length){
 						var y =  document.getElementsByTagName("iframe");
 						for (var i = 0; i < y.length; i++) {
-							y[i].src = "";
+							if(y[i].src.indexOf("recaptcha") === -1){
+								y[i].src = "";
+							}
 						}
 					}
 				break;	          
