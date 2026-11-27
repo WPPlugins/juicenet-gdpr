@@ -1,84 +1,91 @@
 === JuiceNet GDPR ===
 Contributors: rugbycap
-Donate link: https://juicenet.it/gdpr-plugin/
-Tags: GDPR
-Requires at least: 4.0
-Tested up to: 5.2
-Requires PHP: 5.2.4
-Stable tag: 1.1.2
+Tags: gdpr, cookie, consent, privacy policy, cookie policy
+Requires at least: 5.0
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
+Cookie consent banner, prior blocking of non-essential services, consent log and ready-made privacy and cookie policy pages.
+
 == Description ==
-This plugin show Privacy policy and cookies policy for these website service:
 
-ESSENTIAL COOKIES (THIS WEBSITE)
-CONTACT FORM (THIS WEBSITE)
-DIRECT REGISTRATION (THIS WEBSITE)
-GOOGLE RECAPTCHA (GOOGLE INC.)
-MAILCHIMP (THE ROCKET SCIENCE GROUP, LLC.)
-TWITTER TWEET BUTTON AND SOCIAL WIDGETS (TWITTER, INC.)
-FACEBOOK LIKE BUTTON AND SOCIAL WIDGETS (FACEBOOK, INC.)
-MAILCHIMP WIDGET (THE ROCKET SCIENCE GROUP, LLC.)
-YOUTUBE VIDEO WIDGET (GOOGLE INC.)
-INSTAGRAM WIDGET (INSTAGRAM, INC.)
-Widget Google Maps (Google Inc.)
-Widget Video YouTube (Google Inc.)
+* Cookie banner with consent by category (statistics, marketing, embedded content) and by single service, equal-weight Accept and Decline buttons, accessible preferences panel.
+* Services ticked in the admin page are blocked until consent: scripts and iframes in the page and those added later by other scripts (for example Google Tag Manager). Works with page cache. Sends Google Consent Mode v2 signals.
+* Consent log with search and CSV export, as proof of consent.
+* Privacy and cookie policy pages in Italian and English, filled in from the plugin settings, with the cookie table and the list of third-party providers.
+* Colours, layout and font from the admin page; every detail can be styled from the theme with CSS variables (see docs/DESIGN.md and the "Style for designers" admin page).
 
-The plugin show an OPT IN banner on the first access to your website.
-This plugin is implemented for Juice customer websites, but if you want to use it, it's not a problem.
+Compatibility: WordPress 5.0 or later (tested up to 7.1), PHP 7.4 or later (tested on PHP 7.4 to 8.6, no warnings with E_ALL).
+
+= Privacy and external services =
+
+The plugin does not send any data to its authors or to other services.
+
+* **Consent log.** When a visitor makes a choice on the banner, the plugin stores in a table of the site's own database: date and time, the choice and the accepted services, a random consent identifier, the policy version, the anonymised IP address, the browser and the page. Entries are deleted automatically after 24 months (filter `juicenet_gdpr_consent_log_retention_months`). The purpose is to prove consent, as required by the GDPR.
+* **Cookies set by the plugin.** `cc_cookie` (technical, 365 days) remembers the visitor's choice and the consent identifier.
+* **Google Analytics.** Only if a Google Analytics ID is entered in the admin page, and only after the visitor accepts statistics, the plugin loads `gtag.js` from Google (www.googletagmanager.com) and sends the page view to Google Analytics. Google's privacy policy: https://policies.google.com/privacy and terms: https://policies.google.com/terms
+* The services ticked in the admin page (for example YouTube or Meta Pixel) are added to the site by the site owner, not by the plugin; the plugin only blocks them until consent.
+
+= Source code =
+
+The bundled cookie banner library is distributed compiled (`vendor/vanilla-cookieconsent/cookieconsent.umd.js`); its readable source code is included in `vendor/vanilla-cookieconsent/source/` and available at https://github.com/orestbida/cookieconsent (tag v3.3.0). Build instructions are in `vendor/vanilla-cookieconsent/VERSION.txt`.
 
 == Installation ==
 
-1. Upload `juicenet-gdpr` dir to the `/wp-content/plugins/` directory
-1. Activate the plugin through the 'Plugins' menu in WordPress
-1. Add your personal data to Juice GDPR options page and save.
-1. Place the generate shortcode in your page or template.
+1. Upload the `juicenet-gdpr` folder to `/wp-content/plugins/` and activate the plugin.
+2. In the JuiceNet GDPR page fill in the site data, tick the services the site uses and choose the privacy and cookie policy pages.
+3. Put the shortcodes `[JGDPR_PRIVACY_POLICY]` and `[JGDPR_COOKIE_POLICY]` in those pages.
+4. Tick "Show banner" and check the result with "Preview the banner on the site".
 
 == Frequently Asked Questions ==
- 
-= Have you a question? =
- 
-Please write me: fabiano@juicenet.it
 
-== Screenshots ==
-1. JuiceNet GDPR Admin Options Page compiled with correct info
+= How does the plugin block a service before consent? =
 
-== Upgrade Notice ==
-= 1.1.2 =
-1. BUG correction
+On the public pages it rewrites the HTML before it is sent (output buffering on `template_redirect`): the scripts and iframes of the ticked services are turned into inactive placeholders, which are reactivated in the browser only after consent. This is needed because the scripts are usually added by the theme, page builders or other plugins, not through WordPress hooks. A small script in the page also holds back the services that other scripts add later. Pages served by a page cache stay blocked for every visitor.
+
+= Does it block services that are not ticked? =
+
+No. Tick in the admin page every service the site uses. The option "External iframes" can block every iframe from another site.
 
 == Upgrade Notice ==
-= 1.1.1 =
-1. BUG correction
 
-== Upgrade Notice ==
-= 1.1.0 =
-1. Implemented https://github.com/osano/cookieconsent/ javascript for Deny / Accept cookies
+= 1.2.0 =
+New banner with consent by category and service, prior blocking, consent log and new policy texts. After updating, tick the services the site uses in the plugin page. Visitors will see the banner once more.
 
-= 1.0.3 =
-1. Added google recaptcha description
+== Credits ==
 
-= 1.0.2 =
-1. Added check box for enable / disable banner on website
-
-= 1.0.1 =
-1. BUG fixing
-
-= 1.0 =
-Added plugin support
+The cookie banner uses vanilla-cookieconsent 3.3.0 by Orest Bida (https://github.com/orestbida/cookieconsent), released under the MIT License. The library and its licence are in vendor/vanilla-cookieconsent/.
 
 == Changelog ==
 
+= 1.2.0 =
+* New cookie banner (vanilla-cookieconsent 3.3.0, replaces Osano cookieconsent) with consent by category and by service.
+* Prior blocking of the ticked services, also with page cache and for scripts added by other scripts; Google Consent Mode v2.
+* Consent log with admin page and CSV export.
+* New privacy and cookie policy texts (Italian and English) generated from the settings.
+* Design options in the admin page, "Style for designers" page and CSS variables for themes (docs/DESIGN.md).
+* Security hardening, PHP 8 compatibility, Italian translation.
+
+= 1.1.2 =
+* Bug fixes.
+
+= 1.1.1 =
+* Bug fixes.
+
+= 1.1.0 =
+* Accept / Decline banner based on Osano cookieconsent.
+
 = 1.0.3 =
-1. Added google recaptcha description
+* Google reCAPTCHA description.
 
 = 1.0.2 =
-1. Added check box for enable / disable banner on website
+* Option to show or hide the banner.
 
 = 1.0.1 =
-*Release Date - 04 Jun 2018*
-1. BUG fixing
+* Bug fixes.
 
-= 1.0.0 =
-*Release Date - 29 May 2018*
+= 1.0 =
+* First release.

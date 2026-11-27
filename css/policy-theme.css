@@ -1,0 +1,33 @@
+/*
+ * JuiceNet GDPR - testo della privacy e della cookie policy.
+ * Nessun font, colore o dimensione del testo è definito qui: titoli, paragrafi, link e liste prendono lo stile
+ * dell'area contenuti del tema attivo. Bordi e sfondi delle tabelle usano currentColor, così vanno bene anche
+ * su temi scuri. Per i designer: variabili --jg-policy-* (vedi docs/DESIGN.md), da impostare nel CSS del tema.
+ */
+:where(:root) {
+	/* Pagine privacy e cookie policy */
+	--jg-policy-line: color-mix(in srgb, currentColor 20%, transparent);  /* bordi delle tabelle */
+	--jg-policy-soft: color-mix(in srgb, currentColor 5%, transparent);   /* sfondo delle intestazioni */
+	--jg-policy-h2-scale: .8;   /* titoli di sezione: 80% della dimensione degli H2 del tema (1 = uguali) */
+	--jg-policy-table-size: .92em; /* dimensione del testo delle tabelle */
+}
+
+#juice_policy { margin: 2em 0 0; }
+
+/* Spaziature dei blocchi di testo (le dimensioni restano quelle del tema) */
+#juice_policy h2, #juice_policy h3 { margin: 1.6em 0 .5em; }
+#juice_policy > h2:first-child { margin-top: 0; }
+#juice_policy p { margin: 0 0 1em; }
+#juice_policy ul { margin: 0 0 1em; padding-left: 1.4em; }
+
+/* Titoli di sezione più piccoli di quelli del tema senza conoscerne la dimensione: zoom scala l'H2 del tema
+   (supportato da tutti i browser attuali) */
+#juice_policy h2 { zoom: var(--jg-policy-h2-scale); }
+
+/* Tabelle dei cookie e dei trattamenti */
+#juice_policy .jg-table-wrap { overflow-x: auto; margin: 1.2em 0; }
+#juice_policy .jg-table { width: 100%; border-collapse: collapse; font-size: var(--jg-policy-table-size); }
+#juice_policy .jg-table th,
+#juice_policy .jg-table td { text-align: left; vertical-align: top; padding: .55em .7em; border: 1px solid var(--jg-policy-line); }
+#juice_policy .jg-table th { background: var(--jg-policy-soft); font-weight: 600; }
+#juice_policy code { font-size: .9em; word-break: break-word; }

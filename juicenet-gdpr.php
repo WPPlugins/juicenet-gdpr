@@ -6,12 +6,15 @@
 /*
 Plugin Name: JuiceNet GDPR
 Plugin URI: https://www.juicenet.it/contatti/
-Description: GDPR Plugin, Limited service are available: Direct Email Marketing (DEM), Google Analytics, MailChimp, Mailing list o newsletter, Contact module,  Button +1 and social widget of Google+, social widget of Linkedin, social widget of Stumbleupon, social widget of Facebook, social widget of Pinterest, Widget Google Maps, Widget Video YouTube. Don't block cookies.
+Description: Cookie consent banner by category and service, blocking of non-essential services until consent, consent log and ready-made privacy and cookie policy pages.
 Author: Fabiano Capobianchi
-Version: 1.1.2
+Version: 1.2.0
+Requires at least: 5.0
+Requires PHP: 7.4
 Author URI: https://www.juicenet.it/
 License: GPLv2 or later
 Text Domain: juicenet-gdpr
+Domain Path: /languages
 */
 
 /*
@@ -29,156 +32,153 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
-Copyright 2005-2018 Fabiano Capobianchi.
+Copyright 2005-2026 Fabiano Capobianchi.
 */
 
 
 
-if(!function_exists('add_action')){ exit; }
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /* DEFINISCO URL E PATH */
 define( 'JUICENET_GDPR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JUICENET_GDPR_PLUGIN_URL', plugins_url( '/', __FILE__ ) );
+define( 'JUICENET_GDPR_VERSION', '1.2.0' );
 
 /* INCLUDO TUTTI I FILE */
-include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/check-plugin.php'); //OK
-include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/database.php'); //OK
-include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/adminpage.php'); //OK
-include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/extra-field.php'); //OK
-include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/shortcode.php'); //OK
-include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/autocomplete.php');
-include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/modal-view.php');
+include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/cookie-catalog.php');
+include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/blocker.php');
+include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/consent-log.php');
+include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/banner.php');
+include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/design-page.php');
+
+/* ATTIVAZIONE: crea la tabella del registro dei consensi. DISATTIVAZIONE: ferma la pulizia giornaliera (i dati restano) */
+register_activation_hook( __FILE__, 'juicenet_gdpr_consent_log_install' );
+register_deactivation_hook( __FILE__, 'juicenet_gdpr_deactivate' );
+function juicenet_gdpr_deactivate() {
+	wp_clear_scheduled_hook( 'juicenet_gdpr_consent_log_purge' );
+}
+include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/adminpage.php');
+include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/shortcode.php');
 include_once(JUICENET_GDPR_PLUGIN_DIR.'/include/widgets.php');
 
-/* REGISTRA GLI SCRIPT JS ED I CSS PER IL FRONTEND */
+/* CARICA LE TRADUZIONI DEL PLUGIN (cartella /languages) */
+add_action( 'init', 'juicenet_gdpr_load_textdomain' );
+function juicenet_gdpr_load_textdomain() {
+	// traduzione italiana inclusa nel plugin (/languages), usata anche dove non c'è il pacchetto di translate.wordpress.org
+	load_plugin_textdomain( 'juicenet-gdpr', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+
+/* VERO SE LA LINGUA DEL SITO È L'ITALIANO (it_IT, it_CH, ...) */
+function juicenet_gdpr_is_italian() {
+	return 0 === strpos( get_locale(), 'it_' );
+}
+
+/* CSS DELLE PAGINE POLICY: solo nelle pagine che le mostrano (pagine scelte nelle impostazioni o con lo shortcode) */
 add_action( 'wp_enqueue_scripts', 'juicenet_gdpr_script' );
 function juicenet_gdpr_script() {
-	wp_enqueue_script( 'jquery' );
-    wp_register_script( 'juicenet-gdpr-script', JUICENET_GDPR_PLUGIN_URL.'js/gdpr.js', array( 'jquery' ) );
-    wp_enqueue_script( 'juicenet-gdpr-script' );
-	wp_register_style( 'juicenet-gdpr-style',  JUICENET_GDPR_PLUGIN_URL.'style.css');
-	wp_enqueue_style( 'juicenet-gdpr-style' );
+	if ( ! juicenet_gdpr_is_policy_page() ) { return; }
+	wp_enqueue_style( 'juicenet-gdpr-policy-theme', JUICENET_GDPR_PLUGIN_URL.'css/policy-theme.css', array(), JUICENET_GDPR_VERSION );
 }
 
-/* CONTROLLA LA PRESENZA DEGLI IFRAME E NE MODIFICA IL SRC IN BASE ALLO STATUS DELLA COOKIE CONSENT */
-add_filter( 'the_content', 'juicenet_gdpr_filter_the_content' );
-function juicenet_gdpr_filter_the_content( $content ) {
-	if(!isset($_COOKIE['cookieconsent_status']) || $_COOKIE['cookieconsent_status'] == "deny") {
-		$content = preg_replace('~<iframe[^>]*\K(?=src)~i','data-',$content);
+/* VERO SE LA PAGINA CORRENTE MOSTRA LA PRIVACY O LA COOKIE POLICY */
+function juicenet_gdpr_is_policy_page() {
+	if ( ! is_singular() ) { return false; }
+	$post_id = get_queried_object_id();
+	if ( ! $post_id ) { return false; }
+	if ( juicenet_gdpr_page_id( 'privacy_page' ) === (int) $post_id || juicenet_gdpr_page_id( 'cookie_page' ) === (int) $post_id ) {
+		return true;
 	}
-	return $content;
+	$content = get_post_field( 'post_content', $post_id );
+	return has_shortcode( $content, 'JGDPR_PRIVACY_POLICY' ) || has_shortcode( $content, 'JGDPR_COOKIE_POLICY' );
 }
 
-/* INIZIALIZZA E CARICA LA FUNZIONE PER LA GESTIONE DEI COOKIE DELLA CONSENT SOLUTION */
-add_action("wp_head", "juicenet_gdpr_cookie_consent_init");
-function juicenet_gdpr_cookie_consent_init(){
-	if(get_option('juicenet_gdpr_show_banner') != "on") { return; }
-	$gaCode = get_option('juicenet_gdpr_google_analytics_code');
-	$serverName = isset($_SERVER['HTTP_HOST'])?$_SERVER['HTTP_HOST']:$_SERVER['SERVER_NAME'];
-	$domain = strstr($serverName,".");
-?>
-<link rel="stylesheet" type="text/css" href="<?php echo JUICENET_GDPR_PLUGIN_URL.'css/';?>cookieconsent.min.css" />
-<script src="<?php echo JUICENET_GDPR_PLUGIN_URL.'js/';?>cookieconsent.min.js"></script>
-<script>
-window.addEventListener("load", function(){
-	window.cookieconsent.initialise({
-		"palette": {
-			"popup": { "background": "<?php echo get_option('juicenet_gdpr_popup_color'); ?>" },
-			"button": { "background": "<?php echo get_option('juicenet_gdpr_button_color'); ?>" }
-		},
-		"position": "bottom-left",
-		"type": "opt-in",
-		"content": {
-			header: 'Cookies used on the website!',
-			message: '<?php echo get_option('juicenet_gdpr_testo_banner'); ?>',
-			dismiss: 'Got it!',
-			allow: '<?php echo get_option('juicenet_gdpr_testo_allow'); ?>',
-			deny: '<?php echo get_option('juicenet_gdpr_testo_deny'); ?>',
-			link: '<?php echo get_option('juicenet_gdpr_testo_link'); ?>',
-			href: '<?php echo get_site_url()."/".get_option('juicenet_gdpr_cookie_page'); ?>',
-			close: '&#x274c;',
-			target: '<?php if( get_option('juicenet_gdpr_link_blank') == "on") echo "_blank"; else { echo "_self"; }?>',	
-		},
-		"revokeBtn":'<div class="cc-revoke {{classes}}"></div>',	
-		"animateRevokable": false,
-        onStatusChange: function (status) {
-			switch (status){
-				case "allow":
-					window['ga-disable-<?php echo $gaCode; ?>'] = false;
-					if(document.getElementsByTagName("iframe").length){
-						var y =  document.getElementsByTagName("iframe");
-						for (var i = 0; i < y.length; i++) {
-							if(y[i].src.indexOf("recaptcha") === -1){
-								y[i].src = y[i].dataset.src;
-							}
-						}						
-					}
-				break;
-				default:
-					window['ga-disable-<?php echo $gaCode; ?>'] = true;
-					clearCookie('_gat_gtag_<?php echo $gaCode; ?>','<?php echo $domain; ?>','/');
-					clearCookie('_gat','<?php echo $domain; ?>','/');
-					clearCookie('_ga','<?php echo $domain; ?>','/');
-					clearCookie('_gid','<?php echo $domain; ?>','/');
-					if(document.getElementsByTagName("iframe").length){
-						var y =  document.getElementsByTagName("iframe");
-						for (var i = 0; i < y.length; i++) {
-							if(y[i].src.indexOf("recaptcha") === -1){
-								y[i].src = "";
-							}
-						}
-					}
-				break;	          
-			}
-        }
-	})
-	
-	function clearCookie(d,b,c){try{if(function(h){var e=document.cookie.split(";"),a="",f="",g="";for(i=0;i<e.length;i++){a=e[i].split("=");f=a[0].replace(/^\s+|\s+$/g,"");if(f==h){if(a.length>1)g=unescape(a[1].replace(/^\s+|\s+$/g,""));return g}}return null}(d)){b=b||document.domain;c=c||"/";document.cookie=d+"=; expires="+new Date+"; domain="+b+"; path="+c}}catch(j){}};	
-	
-});
-</script>
-<?php	
-}
 
-/* AGGIUNGE ALLE PAGINE IL GOOGLE ANALYTICS GESTITO DALLA COOKIE CONSENT COLUTION */
-add_action( 'wp_footer', 'juicenet_gdpr_google_analytics' );
-function juicenet_gdpr_google_analytics() {
-	$statoTagManager = "";
-	$gaCode = get_option('juicenet_gdpr_google_analytics_code');
-	if(isset($_COOKIE['cookieconsent_status']) && $_COOKIE['cookieconsent_status'] == "allow") {
-		$statoTagManager = "window['ga-disable-".$gaCode."'] = false;";
-	}	
-	else {
-		$statoTagManager = "window['ga-disable-".$gaCode."'] = true;";
+/* VALORI PREDEFINITI DELLE OPZIONI DEL BANNER (usati se l'opzione non è ancora stata salvata) */
+function juicenet_gdpr_option( $key ) {
+	$defaults = array(
+		'testo_banner' => __( 'This website or the third-party tools it uses rely on cookies that are necessary for its operation and useful for the purposes described in the cookie policy. If you want to know more or deny consent to all or some cookies, see the:', 'juicenet-gdpr' ),
+		'testo_allow'  => __( 'Accept', 'juicenet-gdpr' ),
+		'testo_deny'   => __( 'Decline', 'juicenet-gdpr' ),
+		'testo_link'   => __( 'Read more', 'juicenet-gdpr' ),
+		'popup_color'  => '#252e39',
+		'button_color' => '#14a7d0',
+	);
+	$value = get_option( 'juicenet_gdpr_' . $key );
+	if ( '' === (string) $value && isset( $defaults[ $key ] ) ) {
+		return $defaults[ $key ];
 	}
-?>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo $gaCode; ?>"></script>
-<script>
-	window.dataLayer = window.dataLayer || [];
-	function gtag(){dataLayer.push(arguments);}
-	gtag('js', new Date());
-	gtag('config', '<?php echo $gaCode; ?>');
-	<?php echo $statoTagManager; ?>
-</script>
-<?php    
+	return $value;
 }
 
-/* FUNZIONE FOOTER NON UTILIZZATA */
-/* add_action( 'wp_footer', 'juicenet_gdpr_footer_code' );*/
-function juicenet_gdpr_footer_code() {
-  
+/* PAGINE PRIVACY E COOKIE POLICY: l'opzione contiene l'ID della pagina scelta
+   (compatibile con le versioni precedenti, dove era salvato lo slug come testo) */
+function juicenet_gdpr_page_id( $key ) {
+	$value = (string) get_option( 'juicenet_gdpr_' . $key );
+	if ( '' === $value ) { return 0; }
+	if ( ctype_digit( $value ) ) { return (int) $value; }
+	$page = get_page_by_path( $value ); // vecchio formato: slug
+	return $page ? (int) $page->ID : 0;
+}
+function juicenet_gdpr_page_url( $key ) {
+	$id = juicenet_gdpr_page_id( $key );
+	if ( $id ) {
+		$url = get_permalink( $id );
+		if ( $url ) { return $url; }
+	}
+	$legacy = (string) get_option( 'juicenet_gdpr_' . $key );
+	if ( '' !== $legacy && ! ctype_digit( $legacy ) ) {
+		return get_site_url() . '/' . $legacy; // vecchio formato: slug non risolvibile
+	}
+	return '';
 }
 
-/* FUNZIONE CHECK SCRIPT NON UTILIZZATA */
-/* add_filter('script_loader_tag', 'juicenet_gdpr_check_script_attribute', 10, 2); */
-function juicenet_gdpr_check_script_attribute($tag, $handle) { 
-	echo "<pre>"; print_r($tag); echo "</pre>";
-	echo "<pre>"; print_r($handle); echo "</pre>";
-	return $tag; 
-} 
+/* CODIFICA UN VALORE PER L'USO SICURO DENTRO UN BLOCCO <script> */
+function juicenet_gdpr_js( $value ) {
+	return wp_json_encode( (string) $value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+}
 
+/* SCRIPT DEL PLUGIN: registrati con wp_enqueue_script, dati e codice di configurazione con wp_add_inline_script.
+   js/consent-blocker.js (blocco dei servizi lato browser) va nel <head> prima degli altri script, per fermare anche
+   quelli aggiunti dinamicamente (es. Google Tag Manager): viene stampato subito con wp_print_scripts() a wp_head 2.
+   Gli script inline del plugin iniziano con JUICENET_GDPR_KEEP, così il blocco lato server non li tocca anche se
+   contengono i nomi dei servizi (include/blocker.php). Il banner è in include/banner.php. */
+define( 'JUICENET_GDPR_KEEP', '/* jg-keep */' );
 
+add_action( 'wp_enqueue_scripts', 'juicenet_gdpr_consent_script', 5 );
+function juicenet_gdpr_consent_script() {
+	if ( 'on' !== get_option( 'juicenet_gdpr_show_banner' ) ) { return; }
+	wp_register_script( 'juicenet-gdpr-consent', JUICENET_GDPR_PLUGIN_URL . 'js/consent-blocker.js', array(), JUICENET_GDPR_VERSION, false );
+	$before  = JUICENET_GDPR_KEEP . "\n";
+	$before .= 'window.juicenetGdprBlockerConfig = ' . wp_json_encode( juicenet_gdpr_blocker_config(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ";\n";
+	$before .= juicenet_gdpr_html_classes_js();
+	$before .= juicenet_gdpr_google_analytics_js();
+	wp_add_inline_script( 'juicenet-gdpr-consent', $before, 'before' );
+	wp_enqueue_script( 'juicenet-gdpr-consent' );
+}
 
+add_action( 'wp_head', 'juicenet_gdpr_print_consent_script', 2 );
+function juicenet_gdpr_print_consent_script() {
+	if ( wp_script_is( 'juicenet-gdpr-consent', 'enqueued' ) ) { wp_print_scripts( 'juicenet-gdpr-consent' ); }
+}
 
-	
+/* GOOGLE ANALYTICS: gtag.js viene caricato solo dopo il consenso (js/consent-blocker.js chiama juicenetGdprLoadGA) */
+function juicenet_gdpr_google_analytics_js() {
+	$ga = (string) get_option( 'juicenet_gdpr_google_analytics_code' );
+	if ( '' === $ga ) { return ''; }
+	$id = juicenet_gdpr_js( $ga );
+	return "window.dataLayer = window.dataLayer || [];\n"
+		. "function gtag(){dataLayer.push(arguments);}\n"
+		. "window['ga-disable-' + " . $id . "] = true;\n"
+		. "window.juicenetGdprLoadGA = function () {\n"
+		. "\tvar id = " . $id . ";\n"
+		. "\twindow['ga-disable-' + id] = false;\n"
+		. "\tif (window.juicenetGdprGALoaded) { return; }\n"
+		. "\twindow.juicenetGdprGALoaded = true;\n"
+		. "\tvar s = document.createElement('script');\n"
+		. "\ts.async = true;\n"
+		. "\ts.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);\n"
+		. "\tdocument.head.appendChild(s);\n"
+		. "\tgtag('js', new Date());\n"
+		. "\tgtag('config', id);\n"
+		. "};\n";
+}

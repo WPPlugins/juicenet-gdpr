@@ -1,0 +1,776 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the JuiceNet GDPR package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: JuiceNet GDPR 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 15:39+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: include/adminpage.php:87
+msgid "GDPR website data"
+msgstr ""
+
+#: include/adminpage.php:107
+msgid ""
+"Site name, data owner and email are suggested from your WordPress settings. "
+"Check them (the data owner must be the legal owner of the site) and press "
+"Save to confirm."
+msgstr ""
+
+#: include/adminpage.php:112
+msgid "Site name"
+msgstr ""
+
+#: include/adminpage.php:115
+msgid "Data owner"
+msgstr ""
+
+#: include/adminpage.php:118
+msgid "Email"
+msgstr ""
+
+#: include/adminpage.php:121
+msgid "Google Analytics code"
+msgstr ""
+
+#: include/adminpage.php:122
+msgid "Remember to deactivate other Google Analytics plugins."
+msgstr ""
+
+#: include/adminpage.php:125
+msgid "Banner text"
+msgstr ""
+
+#: include/adminpage.php:128
+msgid "Allow button"
+msgstr ""
+
+#: include/adminpage.php:131
+msgid "Deny button"
+msgstr ""
+
+#: include/adminpage.php:134
+msgid "Link button"
+msgstr ""
+
+#: include/adminpage.php:137
+msgid "Popup color"
+msgstr ""
+
+#: include/adminpage.php:140
+msgid "Popup button color"
+msgstr ""
+
+#: include/adminpage.php:141
+msgid ""
+"The text colour of the banner and of the buttons is chosen automatically "
+"(white or black) for the best contrast."
+msgstr ""
+
+#: include/adminpage.php:145
+msgid "Banner layout"
+msgstr ""
+
+#: include/adminpage.php:146
+msgid "Banner position"
+msgstr ""
+
+#: include/adminpage.php:147
+msgid "Cookie preferences button"
+msgstr ""
+
+#: include/adminpage.php:147 include/banner.php:161
+msgid "Bottom left"
+msgstr ""
+
+#: include/adminpage.php:147 include/banner.php:163
+msgid "Bottom right"
+msgstr ""
+
+#: include/adminpage.php:148
+msgid "Banner font"
+msgstr ""
+
+#: include/adminpage.php:148
+msgid "Same as the theme"
+msgstr ""
+
+#: include/adminpage.php:148
+msgid "System font"
+msgstr ""
+
+#: include/adminpage.php:159
+msgid "With the bar layout only top or bottom are used."
+msgstr ""
+
+#: include/adminpage.php:163
+msgid "Preview"
+msgstr ""
+
+#: include/adminpage.php:164 include/design-page.php:123
+msgid "Preview the banner on the site"
+msgstr ""
+
+#: include/adminpage.php:165
+msgid ""
+"Save first. The preview shows the banner even if you have already made a "
+"choice; your choices in the preview are not recorded in the consent log. "
+"Designers can change every detail from the theme CSS with the --jg-* "
+"variables described in docs/DESIGN.md in the plugin folder."
+msgstr ""
+
+#: include/adminpage.php:166
+msgid "Style for designers: variables and starter CSS to copy into the theme"
+msgstr ""
+
+#: include/adminpage.php:169
+msgid "Open page in blank"
+msgstr ""
+
+#: include/adminpage.php:170
+msgid "If checked, the cookie policy page opens in a new tab."
+msgstr ""
+
+#: include/adminpage.php:173
+msgid "Show banner"
+msgstr ""
+
+#: include/adminpage.php:174
+msgid "If checked, the banner is shown on the website."
+msgstr ""
+
+#: include/adminpage.php:177
+msgid "Privacy page"
+msgstr ""
+
+#: include/adminpage.php:177 include/adminpage.php:180
+msgid "— Select a page —"
+msgstr ""
+
+#: include/adminpage.php:180
+msgid "Cookie page"
+msgstr ""
+
+#: include/adminpage.php:183
+msgid "Cookies used by the site"
+msgstr ""
+
+#: include/adminpage.php:185
+msgid ""
+"Tick the cookies your site really uses: they are added to the table of the "
+"cookie policy. Durations are indicative, check them on your site. Before "
+"consent the plugin blocks Google Analytics and the ticked services that need "
+"consent (Google reCAPTCHA excluded): their scripts and iframes in the page "
+"and those added later by other scripts, for example by Google Tag Manager, "
+"when their address is recognised. Google tags also receive the Google "
+"Consent Mode signals. It works with cache plugins too. Cookies saved on the "
+"domains of the services (for example YouTube or Google) cannot be deleted by "
+"the site."
+msgstr ""
+
+#: include/adminpage.php:185
+msgid ""
+"In the banner visitors can accept or refuse each category (statistics, "
+"marketing, embedded content) and each ticked service separately; when you "
+"tick a new service, the banner asks again for consent."
+msgstr ""
+
+#: include/adminpage.php:202
+msgid "External iframes"
+msgstr ""
+
+#: include/adminpage.php:204
+msgid ""
+"If checked, every iframe from another site (videos, maps, widgets) is "
+"blocked before consent, not only those of the services ticked above. Google "
+"reCAPTCHA is never blocked."
+msgstr ""
+
+#: include/adminpage.php:207
+msgid "Matomo address"
+msgstr ""
+
+#: include/adminpage.php:209
+msgid ""
+"Address of your Matomo installation, used to block its script before consent "
+"when Matomo is ticked above."
+msgstr ""
+
+#: include/adminpage.php:212
+msgid "Other cookies"
+msgstr ""
+
+#: include/adminpage.php:214
+msgid ""
+"Free text shown below the cookie table, for cookies not listed above (name, "
+"provider, purpose, duration, consent)."
+msgstr ""
+
+#. translators: 1: library name and link, 2: author, 3: licence link
+#: include/adminpage.php:224
+#, php-format
+msgid ""
+"The cookie banner uses %1$s by %2$s, open source software released under the "
+"%3$s."
+msgstr ""
+
+#: include/adminpage.php:227
+msgid "MIT licence"
+msgstr ""
+
+#: include/adminpage.php:238
+msgid "Fill in all the fields to see the shortcodes of your policy pages."
+msgstr ""
+
+#: include/adminpage.php:240
+msgid "Privacy policy shortcode:"
+msgstr ""
+
+#: include/adminpage.php:241
+msgid "Cookie policy shortcode:"
+msgstr ""
+
+#: include/adminpage.php:242
+msgid ""
+"Remember to add an acceptance flag to your contact form for the consent to "
+"the processing of personal data."
+msgstr ""
+
+#: include/banner.php:16 include/cookie-catalog.php:16
+msgid "Statistics"
+msgstr ""
+
+#: include/banner.php:17
+msgid "They measure how the site is used, to improve it."
+msgstr ""
+
+#: include/banner.php:20 include/cookie-catalog.php:17
+msgid "Marketing"
+msgstr ""
+
+#: include/banner.php:21
+msgid ""
+"They measure the results of advertising campaigns and can be used to show "
+"you ads related to your interests."
+msgstr ""
+
+#: include/banner.php:24 include/cookie-catalog.php:18
+msgid "Embedded content"
+msgstr ""
+
+#: include/banner.php:25
+msgid ""
+"Videos, maps and other content from other sites, which can save their own "
+"cookies."
+msgstr ""
+
+#: include/banner.php:46
+msgid "Other embedded content"
+msgstr ""
+
+#: include/banner.php:94
+msgid ""
+"Choose which cookies to allow. You can change your choice at any time with "
+"the cookie preferences button at the bottom of the page."
+msgstr ""
+
+#: include/banner.php:96
+msgid "Technical cookies"
+msgstr ""
+
+#: include/banner.php:97
+msgid ""
+"Needed for the site to work and to remember your choices. They cannot be "
+"disabled."
+msgstr ""
+
+#: include/banner.php:118
+msgid "More information"
+msgstr ""
+
+#: include/banner.php:118
+msgid "All the details are in the cookie policy:"
+msgstr ""
+
+#: include/banner.php:129
+msgid "Cookies used on the website!"
+msgstr ""
+
+#: include/banner.php:133
+msgid "Manage preferences"
+msgstr ""
+
+#: include/banner.php:134
+msgid "Decline all and close"
+msgstr ""
+
+#: include/banner.php:135
+msgid ""
+"The services used by the site have changed since your last choice: please "
+"choose again."
+msgstr ""
+
+#: include/banner.php:138 include/banner.php:241 include/design-page.php:150
+msgid "Cookie preferences"
+msgstr ""
+
+#: include/banner.php:141
+msgid "Save preferences"
+msgstr ""
+
+#: include/banner.php:142
+msgid "Close"
+msgstr ""
+
+#: include/banner.php:143
+msgid "Service|Services"
+msgstr ""
+
+#: include/banner.php:153
+msgid "Box"
+msgstr ""
+
+#: include/banner.php:154
+msgid "Wide box"
+msgstr ""
+
+#: include/banner.php:155
+msgid "Cloud (wide, centred buttons)"
+msgstr ""
+
+#: include/banner.php:156
+msgid "Bar across the page"
+msgstr ""
+
+#: include/banner.php:162
+msgid "Bottom centre"
+msgstr ""
+
+#: include/banner.php:164
+msgid "Centre of the page"
+msgstr ""
+
+#: include/banner.php:165
+msgid "Top centre"
+msgstr ""
+
+#: include/blocker.php:88 include/blocker.php:261
+msgid "Blocked content: accept cookies to see it."
+msgstr ""
+
+#: include/consent-log.php:25
+msgid "Accepted all"
+msgstr ""
+
+#: include/consent-log.php:26
+msgid "Declined all"
+msgstr ""
+
+#: include/consent-log.php:27
+msgid "Custom choice"
+msgstr ""
+
+#: include/consent-log.php:28
+msgid "Revoked"
+msgstr ""
+
+#: include/consent-log.php:151 include/consent-log.php:182
+msgid "Consent log"
+msgstr ""
+
+#. translators: %d: number of months
+#: include/consent-log.php:183
+#, php-format
+msgid ""
+"Every choice made on the cookie banner is recorded to prove consent. The IP "
+"address is anonymised. Entries older than %d months are deleted "
+"automatically."
+msgstr ""
+
+#: include/consent-log.php:187
+msgid "Search by consent ID"
+msgstr ""
+
+#: include/consent-log.php:188 include/consent-log.php:197
+msgid "Consent ID"
+msgstr ""
+
+#: include/consent-log.php:189
+msgid "Search"
+msgstr ""
+
+#: include/consent-log.php:192
+msgid "Export CSV"
+msgstr ""
+
+#. translators: %d: number of entries
+#: include/consent-log.php:193
+#, php-format
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: include/consent-log.php:196
+msgid "Date"
+msgstr ""
+
+#: include/consent-log.php:198
+msgid "Choice"
+msgstr ""
+
+#: include/consent-log.php:199
+msgid "Accepted services"
+msgstr ""
+
+#: include/consent-log.php:200
+msgid "Services"
+msgstr ""
+
+#: include/consent-log.php:201
+msgid "Policy version"
+msgstr ""
+
+#: include/consent-log.php:202
+msgid "IP (anonymised)"
+msgstr ""
+
+#: include/consent-log.php:203
+msgid "Page"
+msgstr ""
+
+#: include/consent-log.php:204
+msgid "Browser"
+msgstr ""
+
+#: include/consent-log.php:208
+msgid "No entries."
+msgstr ""
+
+#: include/consent-log.php:254 include/design-page.php:102
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: include/cookie-catalog.php:15
+msgid "Technical"
+msgstr ""
+
+#: include/cookie-catalog.php:38
+msgid "This site"
+msgstr ""
+
+#: include/cookie-catalog.php:40
+msgid "WordPress login and admin preferences"
+msgstr ""
+
+#: include/cookie-catalog.php:40
+msgid "Login and preferences of users with an account"
+msgstr ""
+
+#: include/cookie-catalog.php:40
+msgid "Session to 1 year"
+msgstr ""
+
+#: include/cookie-catalog.php:41
+msgid "Comments"
+msgstr ""
+
+#: include/cookie-catalog.php:41
+msgid "Remember name, email and website of who writes a comment"
+msgstr ""
+
+#: include/cookie-catalog.php:41
+msgid "1 year"
+msgstr ""
+
+#: include/cookie-catalog.php:42
+msgid "Password-protected content"
+msgstr ""
+
+#: include/cookie-catalog.php:42
+msgid "Access to password-protected content"
+msgstr ""
+
+#: include/cookie-catalog.php:42
+msgid "10 days"
+msgstr ""
+
+#: include/cookie-catalog.php:43
+msgid "WooCommerce shop"
+msgstr ""
+
+#: include/cookie-catalog.php:43
+msgid "Shopping cart and checkout"
+msgstr ""
+
+#: include/cookie-catalog.php:43
+msgid "Session to 2 days"
+msgstr ""
+
+#: include/cookie-catalog.php:44
+msgid "Language selection (Polylang, WPML)"
+msgstr ""
+
+#: include/cookie-catalog.php:44
+msgid "Remember the language chosen"
+msgstr ""
+
+#: include/cookie-catalog.php:44
+msgid "Up to 1 year"
+msgstr ""
+
+#: include/cookie-catalog.php:45
+msgid "PHP session"
+msgstr ""
+
+#: include/cookie-catalog.php:45
+msgid "Session management"
+msgstr ""
+
+#: include/cookie-catalog.php:45
+msgid "Session"
+msgstr ""
+
+#: include/cookie-catalog.php:46
+msgid "Cloudflare"
+msgstr ""
+
+#: include/cookie-catalog.php:46
+msgid "Protection from automated traffic"
+msgstr ""
+
+#: include/cookie-catalog.php:46
+msgid "30 minutes"
+msgstr ""
+
+#: include/cookie-catalog.php:47 include/cookie-catalog.php:68
+msgid "Statistics on the use of the site"
+msgstr ""
+
+#: include/cookie-catalog.php:47
+msgid "30 minutes to 13 months"
+msgstr ""
+
+#: include/cookie-catalog.php:48 include/cookie-catalog.php:49
+msgid "Statistics on the use of the site, heatmaps and recordings of visits"
+msgstr ""
+
+#: include/cookie-catalog.php:48
+msgid "30 minutes to 1 year"
+msgstr ""
+
+#: include/cookie-catalog.php:49
+msgid "1 day to 1 year"
+msgstr ""
+
+#: include/cookie-catalog.php:50 include/cookie-catalog.php:51
+msgid "Measurement of advertising campaigns and ads based on interests"
+msgstr ""
+
+#: include/cookie-catalog.php:50
+msgid "90 days to 13 months"
+msgstr ""
+
+#: include/cookie-catalog.php:51
+msgid "90 days"
+msgstr ""
+
+#: include/cookie-catalog.php:52
+msgid "YouTube videos"
+msgstr ""
+
+#: include/cookie-catalog.php:52 include/cookie-catalog.php:53
+msgid "Embedded videos"
+msgstr ""
+
+#: include/cookie-catalog.php:52
+msgid "Session to 6 months"
+msgstr ""
+
+#: include/cookie-catalog.php:53
+msgid "Vimeo videos"
+msgstr ""
+
+#: include/cookie-catalog.php:53
+msgid "2 years"
+msgstr ""
+
+#: include/cookie-catalog.php:54
+msgid "Google Maps"
+msgstr ""
+
+#: include/cookie-catalog.php:54
+msgid "Embedded maps"
+msgstr ""
+
+#: include/cookie-catalog.php:54
+msgid "Up to 6 months"
+msgstr ""
+
+#: include/cookie-catalog.php:55
+msgid "Protection of forms from spam and abuse"
+msgstr ""
+
+#: include/cookie-catalog.php:55
+msgid "6 months"
+msgstr ""
+
+#: include/cookie-catalog.php:68
+msgid "Up to 2 years"
+msgstr ""
+
+#: include/cookie-catalog.php:91
+msgid "Required"
+msgstr ""
+
+#: include/cookie-catalog.php:91
+msgid "Not required"
+msgstr ""
+
+#: include/cookie-catalog.php:103
+msgid "statistics tool managed by the data controller"
+msgstr ""
+
+#: include/cookie-catalog.php:111
+msgid "This website does not use third-party services that save cookies."
+msgstr ""
+
+#: include/design-page.php:96 include/design-page.php:117
+msgid "Style for designers"
+msgstr ""
+
+#: include/design-page.php:118
+msgid ""
+"The banner, the cookie preferences button, the boxes shown instead of "
+"blocked content and the policy pages are styled with CSS variables. To "
+"customise them, copy the starter CSS below into the CSS of the theme or "
+"child theme and change the values you need: the theme wins without !"
+"important, also over the colours chosen in the plugin page."
+msgstr ""
+
+#: include/design-page.php:120
+msgid "Download the starter CSS"
+msgstr ""
+
+#: include/design-page.php:121
+msgid "Copy to clipboard"
+msgstr ""
+
+#: include/design-page.php:122
+msgid "Copied."
+msgstr ""
+
+#: include/design-page.php:124
+msgid "Full guide (docs/DESIGN.md)"
+msgstr ""
+
+#: include/design-page.php:126
+msgid ""
+"Keep only the lines you change: the variables you paste in the theme replace "
+"the colours chosen in the plugin page, which then no longer have effect for "
+"those variables."
+msgstr ""
+
+#: include/design-page.php:127
+msgid "Starter CSS"
+msgstr ""
+
+#: include/design-page.php:130
+msgid "Variables"
+msgstr ""
+
+#: include/design-page.php:131
+msgid ""
+"Value in use: the default of the plugin, or the colour chosen in the plugin "
+"page. Values set by the theme are not shown here."
+msgstr ""
+
+#: include/design-page.php:135
+msgid "Variable"
+msgstr ""
+
+#: include/design-page.php:135
+msgid "Value in use"
+msgstr ""
+
+#: include/design-page.php:135
+msgid "Use"
+msgstr ""
+
+#: include/design-page.php:148
+msgid "Reopen the preferences from a link"
+msgstr ""
+
+#: include/design-page.php:149
+msgid ""
+"Any link or button with this attribute opens the cookie preferences, for "
+"example in the footer of the theme:"
+msgstr ""
+
+#: include/widgets.php:21
+msgid "JuiceNet GDPR Widget"
+msgstr ""
+
+#: include/widgets.php:24
+msgid "Shows links to the privacy and cookie policy pages"
+msgstr ""
+
+#: include/widgets.php:43
+msgid "Privacy policy"
+msgstr ""
+
+#: include/widgets.php:46
+msgid "Cookie policy"
+msgstr ""
+
+#: include/widgets.php:50
+msgid "Configure Link from JuiceNet GDPR Admin Page"
+msgstr ""
+
+#: include/widgets.php:63
+msgid "GDPR"
+msgstr ""
+
+#: include/widgets.php:68
+msgid "Title:"
+msgstr ""
+
+#: juicenet-gdpr.php:99
+msgid ""
+"This website or the third-party tools it uses rely on cookies that are "
+"necessary for its operation and useful for the purposes described in the "
+"cookie policy. If you want to know more or deny consent to all or some "
+"cookies, see the:"
+msgstr ""
+
+#: juicenet-gdpr.php:100
+msgid "Accept"
+msgstr ""
+
+#: juicenet-gdpr.php:101
+msgid "Decline"
+msgstr ""
+
+#: juicenet-gdpr.php:102
+msgid "Read more"
+msgstr ""
+
+#. Description of the plugin
+#: juicenet-gdpr.php
+msgid ""
+"Cookie consent banner by category and service, blocking of non-essential "
+"services until consent, consent log and ready-made privacy and cookie policy "
+"pages."
+msgstr ""

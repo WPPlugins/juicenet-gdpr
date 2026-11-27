@@ -1,4 +1,4 @@
-<?php if(!function_exists('add_action')) { exit; }
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 
 add_action( 'widgets_init', 'juicenet_gdpr_load_widget' );
@@ -18,10 +18,10 @@ class juicenet_gdpr_widget extends WP_Widget {
 			'juicenet_gdpr_widget', 
 			 
 			// Widget name will appear in UI
-			__('Juicenet GDPR Widget', 'juicenet_gdpr_domain'), 
+			__( 'JuiceNet GDPR Widget', 'juicenet-gdpr' ), 
 			 
 			// Widget description
-			array( 'description' => __( 'Widget show link to Privacy and cookie page', 'juicenet-gdpr' ), ) 
+			array( 'description' => __( 'Shows links to the privacy and cookie policy pages', 'juicenet-gdpr' ), ) 
 		
 		);
 	}
@@ -29,26 +29,30 @@ class juicenet_gdpr_widget extends WP_Widget {
 	// Creating widget front-end
 	 
 	public function widget( $args, $instance ) {
-		$title = apply_filters( 'widget_title', $instance['title'] );
+		$title = apply_filters( 'widget_title', isset( $instance['title'] ) ? $instance['title'] : '' );
 		 
 		// before and after widget arguments are defined by themes
-		echo $args['before_widget'];
+		echo wp_kses_post( $args['before_widget'] );
 		if ( ! empty( $title ) )
-		echo $args['before_title'] . $title . $args['after_title'];
+		echo wp_kses_post( $args['before_title'] ) . esc_html( $title ) . wp_kses_post( $args['after_title'] );
 
-		$html = "";
-		if(get_option('juicenet_gdpr_privacy_page')!="")
-			$html  .= '<a href="'.get_site_url()."/".get_option('juicenet_gdpr_privacy_page').'" class="juice-cs-cookie-policy-lnk">Privacy policy</a> - ';
-		if(get_option('juicenet_gdpr_cookie_page')!="")
-			$html .= '<a href="'.get_site_url()."/".get_option('juicenet_gdpr_cookie_page').'" class="juice-cs-cookie-policy-lnk">Cookie policy</a>';
+		$privacy_url = juicenet_gdpr_page_url( 'privacy_page' );
+		$cookie_url  = juicenet_gdpr_page_url( 'cookie_page' );
+		$links = array();
+		if ( '' !== $privacy_url ) {
+			$links[] = '<a href="' . esc_url( $privacy_url ) . '" class="juice-cs-cookie-policy-lnk">' . esc_html__( 'Privacy policy', 'juicenet-gdpr' ) . '</a>';
+		}
+		if ( '' !== $cookie_url ) {
+			$links[] = '<a href="' . esc_url( $cookie_url ) . '" class="juice-cs-cookie-policy-lnk">' . esc_html__( 'Cookie policy', 'juicenet-gdpr' ) . '</a>';
+		}
+
+		if ( empty( $links ) ) {
+			echo esc_html__( 'Configure Link from JuiceNet GDPR Admin Page', 'juicenet-gdpr' );
+		} else {
+			echo implode( ' - ', $links ); // phpcs:ignore WordPress.Security.EscapeOutput -- link già escapati sopra
+		}
 		
-		if($html == "")
-			$html .= "Configure Link from JuiceNet GDPR Admin Page";
-		
-		// This is where you run the code and display the output
-		echo __( $html );
-		
-		echo $args['after_widget'];
+		echo wp_kses_post( $args['after_widget'] );
 	}
          
 	// Widget Backend 
@@ -61,8 +65,8 @@ class juicenet_gdpr_widget extends WP_Widget {
 		// Widget admin form
 		?>
 		<p>
-		<label for="<?php echo $this->get_field_id( 'title' ); ?>"><?php _e( 'Title:' ); ?></label> 
-		<input class="widefat" id="<?php echo $this->get_field_id( 'title' ); ?>" name="<?php echo $this->get_field_name( 'title' ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
+		<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'juicenet-gdpr' ); ?></label> 
+		<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
 		</p>
 		<?php 
 	}
@@ -70,7 +74,7 @@ class juicenet_gdpr_widget extends WP_Widget {
 	// Updating widget replacing old instances with new
 	public function update( $new_instance, $old_instance ) {
 		$instance = array();
-		$instance['title'] = ( ! empty( $new_instance['title'] ) ) ? strip_tags( $new_instance['title'] ) : '';
+		$instance['title'] = ( ! empty( $new_instance['title'] ) ) ? sanitize_text_field( $new_instance['title'] ) : '';
 		return $instance;
 	}
 } // Class juicenet_gdpr_widget ends here

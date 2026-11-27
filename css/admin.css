@@ -5,3 +5,33 @@
 .toplevel_page_juicenet_gdpr-options-page label {
 	font-weight: bold;
 }
+.toplevel_page_juicenet_gdpr-options-page .jg-cookie-opt {
+	display: block;
+	font-weight: normal;
+	margin: 4px 0;
+}
+.toplevel_page_juicenet_gdpr-options-page fieldset {
+	margin: 0 0 12px;
+}
+.toplevel_page_juicenet_gdpr-options-page textarea {
+	width: 100%;
+}
+/* selettore colore di WordPress: il campo resta stretto */
+.toplevel_page_juicenet_gdpr-options-page .wp-picker-container input[type="text"].wp-color-picker {
+	width: 6rem;
+}
+/* pagina "Stile per i grafici" */
+.jg-design .jg-swatch {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	margin-right: .4em;
+	vertical-align: middle;
+	border: 1px solid #8c8f94;
+	border-radius: 2px;
+}
+.jg-design .jg-vars { table-layout: fixed; }
+.jg-design .jg-vars th:nth-child(1) { width: 28%; }
+.jg-design .jg-vars th:nth-child(2) { width: 34%; }
+.jg-design .jg-vars code { word-break: break-word; }
+.jg-design textarea.code { font-size: 12px; }

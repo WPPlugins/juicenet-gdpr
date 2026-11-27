@@ -1,0 +1,671 @@
+# Traduzione italiana di JuiceNet GDPR.
+# Copyright (C) Fabiano Capobianchi
+# This file is distributed under the same license as the JuiceNet GDPR package.
+msgid ""
+msgstr ""
+"Project-Id-Version: JuiceNet GDPR 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 14:40+0100\n"
+"PO-Revision-Date: 2026-11-28 10:00+0100\n"
+"Last-Translator: Fabiano Capobianchi\n"
+"Language-Team: Italian\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "GDPR website data"
+msgstr "Dati GDPR del sito"
+
+msgid ""
+"Site name, data owner and email are suggested from your WordPress settings. "
+"Check them (the data owner must be the legal owner of the site) and press "
+"Save to confirm."
+msgstr ""
+"Nome del sito, titolare ed email sono suggeriti dalle impostazioni di "
+"WordPress. Controllali (il titolare deve essere il titolare legale del sito) "
+"e premi Salva per confermare."
+
+msgid "Site name"
+msgstr "Nome del sito"
+
+msgid "Data owner"
+msgstr "Titolare del trattamento"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Google Analytics code"
+msgstr "Codice Google Analytics"
+
+msgid "Remember to deactivate other Google Analytics plugins."
+msgstr "Ricorda di disattivare gli altri plugin di Google Analytics."
+
+msgid "Banner text"
+msgstr "Testo del banner"
+
+msgid "Allow button"
+msgstr "Pulsante Accetta"
+
+msgid "Deny button"
+msgstr "Pulsante Rifiuta"
+
+msgid "Link button"
+msgstr "Testo del link"
+
+msgid "Popup color"
+msgstr "Colore del popup"
+
+msgid "Popup button color"
+msgstr "Colore dei pulsanti del popup"
+
+msgid ""
+"The text colour of the banner and of the buttons is chosen automatically "
+"(white or black) for the best contrast."
+msgstr ""
+"Il colore del testo del banner e dei pulsanti viene scelto in automatico "
+"(bianco o nero) per il contrasto migliore."
+
+msgid "Banner layout"
+msgstr "Layout del banner"
+
+msgid "Banner position"
+msgstr "Posizione del banner"
+
+msgid "Cookie preferences button"
+msgstr "Pulsante \"Preferenze cookie\""
+
+msgid "Bottom left"
+msgstr "In basso a sinistra"
+
+msgid "Bottom right"
+msgstr "In basso a destra"
+
+msgid "Banner font"
+msgstr "Font del banner"
+
+msgid "Same as the theme"
+msgstr "Quello del tema"
+
+msgid "System font"
+msgstr "Font di sistema"
+
+msgid "With the bar layout only top or bottom are used."
+msgstr "Con il layout a barra contano solo \"in alto\" e \"in basso\"."
+
+msgid "Preview"
+msgstr "Anteprima"
+
+msgid "Preview the banner on the site"
+msgstr "Anteprima del banner sul sito"
+
+msgid ""
+"Save first. The preview shows the banner even if you have already made a "
+"choice; your choices in the preview are not recorded in the consent log. "
+"Designers can change every detail from the theme CSS with the --jg-* "
+"variables described in docs/DESIGN.md in the plugin folder."
+msgstr ""
+"Prima salva. L'anteprima mostra il banner anche se hai già fatto una scelta; "
+"le scelte fatte in anteprima non vengono registrate nel registro dei "
+"consensi. I designer possono cambiare ogni dettaglio dal CSS del tema con le "
+"variabili --jg-* descritte in docs/DESIGN.md nella cartella del plugin."
+
+msgid "Style for designers: variables and starter CSS to copy into the theme"
+msgstr "Stile per i grafici: variabili e CSS di partenza da copiare nel tema"
+
+msgid "Open page in blank"
+msgstr "Apri la pagina in una nuova scheda"
+
+msgid "If checked, the cookie policy page opens in a new tab."
+msgstr ""
+"Se selezionato, la pagina della cookie policy si apre in una nuova scheda."
+
+msgid "Show banner"
+msgstr "Mostra il banner"
+
+msgid "If checked, the banner is shown on the website."
+msgstr "Se selezionato, il banner viene mostrato sul sito."
+
+msgid "Privacy page"
+msgstr "Pagina privacy"
+
+msgid "— Select a page —"
+msgstr "— Seleziona una pagina —"
+
+msgid "Cookie page"
+msgstr "Pagina cookie"
+
+msgid "Cookies used by the site"
+msgstr "Cookie usati dal sito"
+
+msgid ""
+"Tick the cookies your site really uses: they are added to the table of the "
+"cookie policy. Durations are indicative, check them on your site. Before "
+"consent the plugin blocks Google Analytics and the ticked services that need "
+"consent (Google reCAPTCHA excluded): their scripts and iframes in the page "
+"and those added later by other scripts, for example by Google Tag Manager, "
+"when their address is recognised. Google tags also receive the Google "
+"Consent Mode signals. It works with cache plugins too. Cookies saved on the "
+"domains of the services (for example YouTube or Google) cannot be deleted by "
+"the site."
+msgstr ""
+"Spunta i cookie che il tuo sito usa davvero: vengono aggiunti alla tabella "
+"della cookie policy. Le durate sono indicative, verificale sul tuo sito. "
+"Prima del consenso il plugin blocca Google Analytics e i servizi spuntati "
+"che richiedono il consenso (escluso Google reCAPTCHA): i loro script e "
+"iframe presenti nella pagina e quelli aggiunti dopo da altri script, per "
+"esempio da Google Tag Manager, quando ne riconosce l'indirizzo. I tag di "
+"Google ricevono anche i segnali di Google Consent Mode. Funziona anche con i "
+"plugin di cache. I cookie salvati sui domini dei servizi (per esempio "
+"YouTube o Google) non possono essere cancellati dal sito."
+
+msgid ""
+"In the banner visitors can accept or refuse each category (statistics, "
+"marketing, embedded content) and each ticked service separately; when you "
+"tick a new service, the banner asks again for consent."
+msgstr ""
+"Nel banner i visitatori possono accettare o rifiutare ogni categoria "
+"(statistiche, marketing, contenuti incorporati) e ogni servizio spuntato "
+"separatamente; quando spunti un nuovo servizio, il banner chiede di nuovo il "
+"consenso."
+
+msgid "External iframes"
+msgstr "Iframe esterni"
+
+msgid ""
+"If checked, every iframe from another site (videos, maps, widgets) is "
+"blocked before consent, not only those of the services ticked above. Google "
+"reCAPTCHA is never blocked."
+msgstr ""
+"Se selezionato, prima del consenso viene bloccato ogni iframe di un altro "
+"sito (video, mappe, widget), non solo quelli dei servizi spuntati qui sopra. "
+"Google reCAPTCHA non viene mai bloccato."
+
+msgid "Matomo address"
+msgstr "Indirizzo Matomo"
+
+msgid ""
+"Address of your Matomo installation, used to block its script before consent "
+"when Matomo is ticked above."
+msgstr ""
+"Indirizzo della tua installazione di Matomo, usato per bloccarne lo script "
+"prima del consenso quando Matomo è spuntato qui sopra."
+
+msgid "Other cookies"
+msgstr "Altri cookie"
+
+msgid ""
+"Free text shown below the cookie table, for cookies not listed above (name, "
+"provider, purpose, duration, consent)."
+msgstr ""
+"Testo libero mostrato sotto la tabella dei cookie, per i cookie non elencati "
+"sopra (nome, fornitore, finalità, durata, consenso)."
+
+#. translators: 1: library name and link, 2: author, 3: licence link
+#, php-format
+msgid ""
+"The cookie banner uses %1$s by %2$s, open source software released under the "
+"%3$s."
+msgstr ""
+"Il banner dei cookie usa %1$s di %2$s, software open source distribuito con "
+"%3$s."
+
+msgid "MIT licence"
+msgstr "licenza MIT"
+
+msgid "Fill in all the fields to see the shortcodes of your policy pages."
+msgstr ""
+"Compila tutti i campi per vedere gli shortcode delle pagine delle policy."
+
+msgid "Privacy policy shortcode:"
+msgstr "Shortcode del testo privacy policy:"
+
+msgid "Cookie policy shortcode:"
+msgstr "Shortcode del testo cookie policy:"
+
+msgid ""
+"Remember to add an acceptance flag to your contact form for the consent to "
+"the processing of personal data."
+msgstr ""
+"Ricorda di aggiungere al modulo di contatto una casella di accettazione per "
+"il consenso al trattamento dei dati personali."
+
+msgid "Statistics"
+msgstr "Statistiche"
+
+msgid "They measure how the site is used, to improve it."
+msgstr "Misurano come viene usato il sito, per migliorarlo."
+
+msgid "Marketing"
+msgstr "Marketing"
+
+msgid ""
+"They measure the results of advertising campaigns and can be used to show "
+"you ads related to your interests."
+msgstr ""
+"Misurano i risultati delle campagne pubblicitarie e possono essere usati per "
+"mostrarti annunci legati ai tuoi interessi."
+
+msgid "Embedded content"
+msgstr "Contenuti incorporati"
+
+msgid ""
+"Videos, maps and other content from other sites, which can save their own "
+"cookies."
+msgstr ""
+"Video, mappe e altri contenuti di altri siti, che possono salvare cookie "
+"propri."
+
+msgid "Other embedded content"
+msgstr "Altri contenuti incorporati"
+
+msgid ""
+"Choose which cookies to allow. You can change your choice at any time with "
+"the cookie preferences button at the bottom of the page."
+msgstr ""
+"Scegli quali cookie consentire. Puoi cambiare la scelta in qualsiasi momento "
+"con il pulsante delle preferenze cookie in fondo alla pagina."
+
+msgid "Technical cookies"
+msgstr "Cookie tecnici"
+
+msgid ""
+"Needed for the site to work and to remember your choices. They cannot be "
+"disabled."
+msgstr ""
+"Servono al funzionamento del sito e a ricordare le tue scelte. Non possono "
+"essere disattivati."
+
+msgid "More information"
+msgstr "Maggiori informazioni"
+
+msgid "All the details are in the cookie policy:"
+msgstr "Tutti i dettagli sono nella cookie policy:"
+
+msgid "Cookies used on the website!"
+msgstr "Cookie utilizzati su questo sito!"
+
+msgid "Manage preferences"
+msgstr "Gestisci preferenze"
+
+msgid "Decline all and close"
+msgstr "Rifiuta tutto e chiudi"
+
+msgid ""
+"The services used by the site have changed since your last choice: please "
+"choose again."
+msgstr ""
+"I servizi usati dal sito sono cambiati dalla tua ultima scelta: scegli di "
+"nuovo."
+
+msgid "Cookie preferences"
+msgstr "Preferenze cookie"
+
+msgid "Save preferences"
+msgstr "Salva preferenze"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Service|Services"
+msgstr "Servizio|Servizi"
+
+msgid "Box"
+msgstr "Box"
+
+msgid "Wide box"
+msgstr "Box largo"
+
+msgid "Cloud (wide, centred buttons)"
+msgstr "Nuvola (largo, pulsanti centrati)"
+
+msgid "Bar across the page"
+msgstr "Barra su tutta la larghezza"
+
+msgid "Bottom centre"
+msgstr "In basso al centro"
+
+msgid "Centre of the page"
+msgstr "Al centro della pagina"
+
+msgid "Top centre"
+msgstr "In alto al centro"
+
+msgid "Blocked content: accept cookies to see it."
+msgstr "Contenuto bloccato: accetta i cookie per vederlo."
+
+msgid "Accepted all"
+msgstr "Accettato tutto"
+
+msgid "Declined all"
+msgstr "Rifiutato tutto"
+
+msgid "Custom choice"
+msgstr "Scelta personalizzata"
+
+msgid "Revoked"
+msgstr "Revocato"
+
+msgid "Consent log"
+msgstr "Registro consensi"
+
+#. translators: %d: number of months
+#, php-format
+msgid ""
+"Every choice made on the cookie banner is recorded to prove consent. The IP "
+"address is anonymised. Entries older than %d months are deleted "
+"automatically."
+msgstr ""
+"Ogni scelta fatta sul banner dei cookie viene registrata per poter "
+"dimostrare il consenso. L'indirizzo IP è reso anonimo. Le registrazioni più "
+"vecchie di %d mesi vengono cancellate automaticamente."
+
+msgid "Search by consent ID"
+msgstr "Cerca per ID consenso"
+
+msgid "Consent ID"
+msgstr "ID consenso"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Export CSV"
+msgstr "Esporta CSV"
+
+#. translators: %d: number of entries
+#, php-format
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d registrazione"
+msgstr[1] "%d registrazioni"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Choice"
+msgstr "Scelta"
+
+msgid "Accepted services"
+msgstr "Servizi accettati"
+
+msgid "Services"
+msgstr "Servizi"
+
+msgid "Policy version"
+msgstr "Versione policy"
+
+msgid "IP (anonymised)"
+msgstr "IP (anonimo)"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "Browser"
+msgstr "Browser"
+
+msgid "No entries."
+msgstr "Nessuna registrazione."
+
+msgid "You are not allowed to do this."
+msgstr "Non hai i permessi per farlo."
+
+msgid "Technical"
+msgstr "Tecnico"
+
+msgid "This site"
+msgstr "Questo sito"
+
+msgid "WordPress login and admin preferences"
+msgstr "Accesso a WordPress e preferenze dell'area admin"
+
+msgid "Login and preferences of users with an account"
+msgstr "Accesso e preferenze degli utenti con un account"
+
+msgid "Session to 1 year"
+msgstr "Da sessione a 1 anno"
+
+msgid "Comments"
+msgstr "Commenti"
+
+msgid "Remember name, email and website of who writes a comment"
+msgstr "Ricorda nome, email e sito di chi scrive un commento"
+
+msgid "1 year"
+msgstr "1 anno"
+
+msgid "Password-protected content"
+msgstr "Contenuti protetti da password"
+
+msgid "Access to password-protected content"
+msgstr "Accesso ai contenuti protetti da password"
+
+msgid "10 days"
+msgstr "10 giorni"
+
+msgid "WooCommerce shop"
+msgstr "Negozio WooCommerce"
+
+msgid "Shopping cart and checkout"
+msgstr "Carrello e pagamento"
+
+msgid "Session to 2 days"
+msgstr "Da sessione a 2 giorni"
+
+msgid "Language selection (Polylang, WPML)"
+msgstr "Scelta della lingua (Polylang, WPML)"
+
+msgid "Remember the language chosen"
+msgstr "Ricorda la lingua scelta"
+
+msgid "Up to 1 year"
+msgstr "Fino a 1 anno"
+
+msgid "PHP session"
+msgstr "Sessione PHP"
+
+msgid "Session management"
+msgstr "Gestione della sessione"
+
+msgid "Session"
+msgstr "Sessione"
+
+msgid "Cloudflare"
+msgstr "Cloudflare"
+
+msgid "Protection from automated traffic"
+msgstr "Protezione dal traffico automatico"
+
+msgid "30 minutes"
+msgstr "30 minuti"
+
+msgid "Statistics on the use of the site"
+msgstr "Statistiche sull'uso del sito"
+
+msgid "30 minutes to 13 months"
+msgstr "Da 30 minuti a 13 mesi"
+
+msgid "Statistics on the use of the site, heatmaps and recordings of visits"
+msgstr ""
+"Statistiche sull'uso del sito, mappe di calore e registrazioni delle visite"
+
+msgid "30 minutes to 1 year"
+msgstr "Da 30 minuti a 1 anno"
+
+msgid "1 day to 1 year"
+msgstr "Da 1 giorno a 1 anno"
+
+msgid "Measurement of advertising campaigns and ads based on interests"
+msgstr ""
+"Misurazione delle campagne pubblicitarie e annunci legati agli interessi"
+
+msgid "90 days to 13 months"
+msgstr "Da 90 giorni a 13 mesi"
+
+msgid "90 days"
+msgstr "90 giorni"
+
+msgid "YouTube videos"
+msgstr "Video YouTube"
+
+msgid "Embedded videos"
+msgstr "Video incorporati"
+
+msgid "Session to 6 months"
+msgstr "Da sessione a 6 mesi"
+
+msgid "Vimeo videos"
+msgstr "Video Vimeo"
+
+msgid "2 years"
+msgstr "2 anni"
+
+msgid "Google Maps"
+msgstr "Google Maps"
+
+msgid "Embedded maps"
+msgstr "Mappe incorporate"
+
+msgid "Up to 6 months"
+msgstr "Fino a 6 mesi"
+
+msgid "Protection of forms from spam and abuse"
+msgstr "Protezione dei moduli da spam e abusi"
+
+msgid "6 months"
+msgstr "6 mesi"
+
+msgid "Up to 2 years"
+msgstr "Fino a 2 anni"
+
+msgid "Required"
+msgstr "Richiesto"
+
+msgid "Not required"
+msgstr "Non richiesto"
+
+msgid "statistics tool managed by the data controller"
+msgstr "strumento di statistica gestito dal titolare"
+
+msgid "This website does not use third-party services that save cookies."
+msgstr "Questo sito non usa servizi di terze parti che salvano cookie."
+
+msgid "Style for designers"
+msgstr "Stile per i grafici"
+
+msgid ""
+"The banner, the cookie preferences button, the boxes shown instead of "
+"blocked content and the policy pages are styled with CSS variables. To "
+"customise them, copy the starter CSS below into the CSS of the theme or "
+"child theme and change the values you need: the theme wins without !"
+"important, also over the colours chosen in the plugin page."
+msgstr ""
+"Il banner, il pulsante delle preferenze cookie, i riquadri al posto dei "
+"contenuti bloccati e le pagine policy si stilano con variabili CSS. Per "
+"personalizzarli copia il CSS di partenza qui sotto nel CSS del tema o del "
+"child theme e cambia i valori che ti servono: il tema ha la precedenza "
+"senza !important, anche sui colori scelti nella pagina del plugin."
+
+msgid "Download the starter CSS"
+msgstr "Scarica il CSS di partenza"
+
+msgid "Copy to clipboard"
+msgstr "Copia negli appunti"
+
+msgid "Copied."
+msgstr "Copiato."
+
+msgid "Full guide (docs/DESIGN.md)"
+msgstr "Guida completa (docs/DESIGN.md)"
+
+msgid ""
+"Keep only the lines you change: the variables you paste in the theme replace "
+"the colours chosen in the plugin page, which then no longer have effect for "
+"those variables."
+msgstr ""
+"Tieni solo le righe che cambi: le variabili incollate nel tema sostituiscono "
+"i colori scelti nella pagina del plugin, che per quelle variabili non hanno "
+"più effetto."
+
+msgid "Starter CSS"
+msgstr "CSS di partenza"
+
+msgid "Variables"
+msgstr "Variabili"
+
+msgid ""
+"Value in use: the default of the plugin, or the colour chosen in the plugin "
+"page. Values set by the theme are not shown here."
+msgstr ""
+"Valore in uso: il predefinito del plugin o il colore scelto nella pagina del "
+"plugin. I valori impostati dal tema non compaiono qui."
+
+msgid "Variable"
+msgstr "Variabile"
+
+msgid "Value in use"
+msgstr "Valore in uso"
+
+msgid "Use"
+msgstr "Uso"
+
+msgid "Reopen the preferences from a link"
+msgstr "Riaprire le preferenze da un link"
+
+msgid ""
+"Any link or button with this attribute opens the cookie preferences, for "
+"example in the footer of the theme:"
+msgstr ""
+"Qualsiasi link o pulsante con questo attributo apre le preferenze cookie, "
+"per esempio nel footer del tema:"
+
+msgid "JuiceNet GDPR Widget"
+msgstr "Widget JuiceNet GDPR"
+
+msgid "Shows links to the privacy and cookie policy pages"
+msgstr "Mostra i link alle pagine di privacy e cookie policy"
+
+msgid "Privacy policy"
+msgstr "Privacy policy"
+
+msgid "Cookie policy"
+msgstr "Cookie policy"
+
+msgid "Configure Link from JuiceNet GDPR Admin Page"
+msgstr "Configura i link dalla pagina di amministrazione di JuiceNet GDPR"
+
+msgid "GDPR"
+msgstr "GDPR"
+
+msgid "Title:"
+msgstr "Titolo:"
+
+msgid ""
+"This website or the third-party tools it uses rely on cookies that are "
+"necessary for its operation and useful for the purposes described in the "
+"cookie policy. If you want to know more or deny consent to all or some "
+"cookies, see the:"
+msgstr ""
+"Questo sito o gli strumenti terzi da questo utilizzati si avvalgono di "
+"cookie necessari al funzionamento ed utili alle finalità illustrate nella "
+"cookie policy. Se vuoi saperne di più o negare il consenso a tutti o ad "
+"alcuni cookie, consulta la:"
+
+msgid "Accept"
+msgstr "Accetta"
+
+msgid "Decline"
+msgstr "Rifiuta"
+
+msgid "Read more"
+msgstr "Leggi tutto"
+
+#. Description of the plugin
+msgid ""
+"Cookie consent banner by category and service, blocking of non-essential "
+"services until consent, consent log and ready-made privacy and cookie policy "
+"pages."
+msgstr ""
+"Banner dei cookie con consenso per categoria e servizio, blocco dei servizi "
+"non necessari fino al consenso, registro dei consensi e pagine di privacy e "
+"cookie policy già pronte."

@@ -1,0 +1,13 @@
+vanilla-cookieconsent 3.3.0
+Copyright (c) Orest Bida - MIT License (see LICENSE)
+https://github.com/orestbida/cookieconsent
+
+File compilati, usati dal plugin senza modifiche (dal pacchetto npm vanilla-cookieconsent 3.3.0):
+  cookieconsent.umd.js, cookieconsent.css
+  https://registry.npmjs.org/vanilla-cookieconsent/-/vanilla-cookieconsent-3.3.0.tgz
+  integrity sha512-KkFJL9W9MAOC7ipSmk1CqTY1PHBViDU81jRBRWGw1Zhx5Y3nyAQ2COYwMpEG2z2SM75HNUIOwM7NnkSJe775Tw==
+
+Sorgente leggibile (cartella source/): src/ e package.json del tag v3.3.0 del repository GitHub,
+ogni file verificato con lo sha git del tag (commit 944bb270df).
+Ricostruzione dei file compilati: nel repository della libreria, "pnpm install" e poi "pnpm build"
+(rollup con rollup-full.config.mjs; sass, postcss e terser per CSS e JS minificati).
