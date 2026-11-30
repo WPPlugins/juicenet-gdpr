@@ -121,8 +121,12 @@
 	function iframeService(urls) {
 		var id, i;
 		for (i = 0; i < urls.length; i++) {
+			var p = urlParts(urls[i]);
+			var file = p ? p.rest.split('?')[0].split('/').pop() : '';
 			for (id in services) {
-				if (has(services, id) && urlMatches(urls[i], services[id].iframes)) { return id; }
+				if (!has(services, id)) { continue; }
+				if (urlMatches(urls[i], services[id].iframes)) { return id; }
+				if (file && (services[id].files || []).indexOf(file) !== -1) { return id; }
 			}
 		}
 		if (cfg.allIframes) {

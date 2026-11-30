@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: JuiceNet GDPR 1.2.3\n"
+"Project-Id-Version: JuiceNet GDPR 1.2.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 15:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -573,6 +573,10 @@ msgstr ""
 
 #: include/cookie-catalog.php:49
 msgid "1 day to 1 year"
+msgstr ""
+
+#: include/cookie-catalog.php
+msgid "Advertising banners and limit on how many times they are shown to the same visitor"
 msgstr ""
 
 #: include/cookie-catalog.php:50 include/cookie-catalog.php:51

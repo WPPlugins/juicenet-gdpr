@@ -242,8 +242,10 @@ function juicenet_gdpr_block_script( $tag, $attrs, $body, $services ) {
 /* IFRAME: id del servizio ('external' per l'opzione "tutti gli iframe esterni"), oppure '' */
 function juicenet_gdpr_iframe_service( $urls, $services, $all_frame ) {
 	foreach ( $urls as $url ) {
+		$file = strtolower( basename( (string) wp_parse_url( trim( $url ), PHP_URL_PATH ) ) );
 		foreach ( $services as $sid => $rules ) {
 			if ( juicenet_gdpr_url_matches( $url, $rules['iframes'] ) ) { return $sid; }
+			if ( '' !== $file && in_array( $file, $rules['files'], true ) ) { return $sid; }
 		}
 	}
 	if ( $all_frame ) {

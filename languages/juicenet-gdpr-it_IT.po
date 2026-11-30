@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the JuiceNet GDPR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: JuiceNet GDPR 1.2.3\n"
+"Project-Id-Version: JuiceNet GDPR 1.2.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 14:40+0100\n"
 "PO-Revision-Date: 2026-11-28 10:00+0100\n"
@@ -494,6 +494,11 @@ msgstr "Da 30 minuti a 1 anno"
 
 msgid "1 day to 1 year"
 msgstr "Da 1 giorno a 1 anno"
+
+msgid "Advertising banners and limit on how many times they are shown to the same visitor"
+msgstr ""
+"Banner pubblicitari e limite al numero di volte in cui vengono mostrati allo "
+"stesso visitatore"
 
 msgid "Measurement of advertising campaigns and ads based on interests"
 msgstr ""

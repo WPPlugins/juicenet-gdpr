@@ -4,7 +4,7 @@ Tags: gdpr, cookie, consent, privacy policy, cookie policy
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Tick in the admin page every service the site uses. The option "External ifr
 
 == Upgrade Notice ==
 
+= 1.2.4 =
+New service Revive Adserver: ads and their cookie are blocked until Marketing consent. Tick it in the plugin page if the site shows ads from a Revive Adserver.
+
 = 1.2.3 =
 Google Maps is shown after consent also when its script is in the page footer (Divi Map module) or when the map is written by hand in the page. No action needed.
 
@@ -69,6 +72,9 @@ New banner with consent by category and service, prior blocking, consent log and
 The cookie banner uses vanilla-cookieconsent 3.3.0 by Orest Bida (https://github.com/orestbida/cookieconsent), released under the MIT License. The library and its licence are in vendor/vanilla-cookieconsent/.
 
 == Changelog ==
+
+= 1.2.4 =
+* New service Revive Adserver (Marketing): the ads of any Revive Adserver (asynchronous JavaScript tag, JavaScript tag and iframe tag) and its OAID cookie are blocked until consent; ad spaces show the blocked content placeholder and ads appear as soon as Marketing is accepted, without reloading the page.
 
 = 1.2.3 =
 * Google Maps written by hand (e.g. in a Divi Code module, inline script using google.maps): the script waits for Google Maps to be ready after consent, and the #map_canvas element shows the placeholder before consent.
