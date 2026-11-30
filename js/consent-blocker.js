@@ -87,6 +87,19 @@
 		var p = urlParts(url);
 		return !!p && p.web && p.host !== cfg.siteHost && !urlMatches(url, cfg.exceptions || []);
 	}
+	/* Script inline che usa lo script del servizio appena lo trova (regola 'after'): id del servizio, oppure '' */
+	function afterService(text) {
+		var t = String(text || '').replace(/\\\//g, '/').toLowerCase();
+		if (!t.trim()) { return ''; }
+		for (var id in services) {
+			if (!has(services, id)) { continue; }
+			var r = services[id].after || [];
+			for (var k = 0; k < r.length; k++) {
+				if (t.indexOf(String(r[k]).toLowerCase()) !== -1) { return id; }
+			}
+		}
+		return '';
+	}
 	function scriptService(src, text) {
 		for (var id in services) {
 			if (!has(services, id)) { continue; }
@@ -137,8 +150,10 @@
 		var type = s.getAttribute('type') || '';
 		if (!JS_TYPES[type.toLowerCase().trim()]) { return; }
 		var src = s.getAttribute('src');
-		var id = scriptService(src, src ? '' : s.text);
+		var after = src ? '' : afterService(s.text);
+		var id = after || scriptService(src, src ? '' : s.text);
 		if (!id || accepted[id]) { return; }
+		if (after) { s.setAttribute('data-jg-after', ''); }
 		s.setAttribute('data-jg-blocked', id);
 		s.setAttribute('data-jg-dynamic', '');
 		if (type) { s.setAttribute('data-jg-type', type); }
@@ -265,8 +280,8 @@
 
 	/* Riattiva gli script aggiunti dinamicamente e fermati qui, uno alla volta nell'ordine del documento
 	   (gli esterni vengono attesi): si reinserisce lo stesso elemento, così restano i suoi gestori (onload, ...) */
-	function restoreScripts(ids) {
-		var list = toArray(document.querySelectorAll(selector('script', ids)));
+	function restoreScripts(ids, after) {
+		var list = toArray(document.querySelectorAll(selector('script', ids))).filter(function (s) { return s.hasAttribute('data-jg-after') === !!after; });
 		var i = 0;
 		function next() {
 			if (i >= list.length) { return; }
@@ -277,7 +292,7 @@
 			var type = s.getAttribute('data-jg-type');
 			var after = s.nextSibling;
 			parent.removeChild(s);
-			['data-jg-blocked', 'data-jg-dynamic', 'data-jg-type', 'data-jg-src'].forEach(function (a) { s.removeAttribute(a); });
+			['data-jg-blocked', 'data-jg-dynamic', 'data-jg-type', 'data-jg-src', 'data-jg-after'].forEach(function (a) { s.removeAttribute(a); });
 			if (type) { s.setAttribute('type', type); } else { s.removeAttribute('type'); }
 			if (src !== null) {
 				var done = false;
@@ -300,7 +315,13 @@
 		restoreIframes(ids);
 		restoreScripts(ids);
 		ids.forEach(function (id) {
-			if (has(REINIT, id)) { afterLoad(function () { whenReady(REINIT[id].ready, REINIT[id].run); }); }
+			if (!has(REINIT, id)) { return; }
+			afterLoad(function () {
+				whenReady(REINIT[id].ready, function () {
+					restoreScripts([id], true);
+					REINIT[id].run();
+				});
+			});
 		});
 	}
 
@@ -319,7 +340,8 @@
 		});
 	}
 	/* Dopo il consenso: i temi che avviano il modulo una sola volta, al caricamento, lo hanno saltato perché lo script
-	   del servizio era bloccato. Appena lo script è pronto, il modulo viene avviato di nuovo. */
+	   del servizio era bloccato. Appena lo script è pronto, il modulo viene avviato di nuovo e vengono eseguiti
+	   gli script inline della regola 'after' (es. una mappa scritta a mano in un modulo Codice). */
 	var REINIT = {
 		gmaps: {
 			ready: function () { return !!(window.google && window.google.maps && window.google.maps.Map); },

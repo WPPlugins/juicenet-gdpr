@@ -48,7 +48,7 @@ function juicenet_gdpr_blocked_services() {
 	$services = array();
 	foreach ( juicenet_gdpr_cookie_catalog() as $id => $c ) {
 		if ( empty( $c['consent'] ) || empty( $c['block'] ) || ! in_array( $id, $selected, true ) ) { continue; }
-		$rules = wp_parse_args( $c['block'], array( 'scripts' => array(), 'files' => array(), 'inline' => array(), 'iframes' => array(), 'containers' => array() ) );
+		$rules = wp_parse_args( $c['block'], array( 'scripts' => array(), 'files' => array(), 'inline' => array(), 'iframes' => array(), 'after' => array(), 'containers' => array() ) );
 		if ( 'matomo' === $id ) {
 			$matomo = juicenet_gdpr_matomo_rule();
 			if ( '' !== $matomo ) { $rules['scripts'][] = $matomo; }
@@ -196,6 +196,18 @@ function juicenet_gdpr_script_service( $attrs, $body, $services ) {
 	return '';
 }
 
+/* SCRIPT INLINE CHE USA LO SCRIPT DI UN SERVIZIO APPENA LO TROVA (regola 'after'): id del servizio, oppure '' */
+function juicenet_gdpr_script_after_service( $attrs, $body, $services ) {
+	if ( null !== juicenet_gdpr_attr( $attrs, 'src' ) || '' === trim( $body ) ) { return ''; }
+	$text = str_replace( '\\/', '/', $body );
+	foreach ( $services as $id => $rules ) {
+		foreach ( $rules['after'] as $needle ) {
+			if ( false !== stripos( $text, $needle ) ) { return $id; }
+		}
+	}
+	return '';
+}
+
 /* SCRIPT BLOCCATO NEL FORMATO DELLA LIBRERIA DEL BANNER (vanilla-cookieconsent, manageScriptTags):
    type="text/plain" data-category="<categoria>" data-service="<servizio>", src in data-src, tipo originale in data-type.
    La libreria li riattiva al consenso, in ordine e solo per i servizi accettati. */
@@ -207,6 +219,13 @@ function juicenet_gdpr_block_script( $tag, $attrs, $body, $services ) {
 	$type = juicenet_gdpr_attr( $attrs, 'type' );
 	$type = null === $type ? '' : strtolower( trim( $type ) );
 	if ( ! in_array( $type, array( '', 'text/javascript', 'application/javascript', 'text/ecmascript', 'application/ecmascript', 'module' ), true ) ) { return $tag; }
+	$after = juicenet_gdpr_script_after_service( $attrs, $body, $services );
+	if ( '' !== $after ) {
+		// Fuori dal formato della libreria del banner (niente data-category): lo riattiva js/consent-blocker.js,
+		// solo quando lo script del servizio è pronto
+		$attrs = juicenet_gdpr_attr_rename( $attrs, 'type', '' );
+		return '<script type="text/plain" data-jg-blocked="' . esc_attr( $after ) . '" data-jg-after=""' . ( '' !== $type ? ' data-jg-type="' . esc_attr( $type ) . '"' : '' ) . $attrs . '>' . $body . '</script>';
+	}
 	$id = juicenet_gdpr_script_service( $attrs, $body, $services );
 	if ( '' === $id ) { return $tag; }
 	$cats = juicenet_gdpr_service_categories();

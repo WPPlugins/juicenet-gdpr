@@ -29,7 +29,10 @@
 	}
 	function choice(p) { return p.acceptType === 'all' ? 'allow' : (p.acceptType === 'necessary' ? 'deny' : 'custom'); }
 	function record() { if (b.preview) { return; } var p = prefs(); api.record(choice(p), p, cc.getCookie('consentId')); }
-	cc.run({
+	/* Avvio a pagina completa: la libreria raccoglie gli script bloccati (data-category) una sola volta, all'avvio,
+	   e quelli stampati nel footer dopo questo file (es. Google Maps del modulo Mappa di Divi) non verrebbero riattivati */
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
+	function start() { cc.run({
 		mode: 'opt-in',
 		revision: b.revision,
 		manageScriptTags: true,
@@ -54,5 +57,5 @@
 			(e.modal.querySelector('.cm__body') || e.modal.querySelector('.cm') || e.modal).appendChild(x);
 		},
 		language: { default: b.lang, translations: (function () { var t = {}; t[b.lang] = b.texts; return t; })() }
-	}).then(function () { if (b.preview) { cc.show(true); } });
+	}).then(function () { if (b.preview) { cc.show(true); } }); }
 })();

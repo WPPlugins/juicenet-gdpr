@@ -4,7 +4,7 @@ Tags: gdpr, cookie, consent, privacy policy, cookie policy
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Tick in the admin page every service the site uses. The option "External ifr
 
 == Upgrade Notice ==
 
+= 1.2.3 =
+Google Maps is shown after consent also when its script is in the page footer (Divi Map module) or when the map is written by hand in the page. No action needed.
+
 = 1.2.2 =
 The Divi Map module shows Google Maps after consent, banner buttons follow the site language, and privacy or cookie pages written by the site can be kept as they are. No action needed.
 
@@ -66,6 +69,10 @@ New banner with consent by category and service, prior blocking, consent log and
 The cookie banner uses vanilla-cookieconsent 3.3.0 by Orest Bida (https://github.com/orestbida/cookieconsent), released under the MIT License. The library and its licence are in vendor/vanilla-cookieconsent/.
 
 == Changelog ==
+
+= 1.2.3 =
+* Google Maps written by hand (e.g. in a Divi Code module, inline script using google.maps): the script waits for Google Maps to be ready after consent, and the #map_canvas element shows the placeholder before consent.
+* Blocked scripts printed in the footer after the banner (e.g. the Google Maps script of the Divi Map module) are now activated after consent: the banner starts when the page is complete.
 
 = 1.2.2 =
 * Divi Map module with Google Maps: placeholder before consent, and the map is shown as soon as Google Maps is accepted (Divi draws it only once, when the page loads).
