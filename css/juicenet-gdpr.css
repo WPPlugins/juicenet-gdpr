@@ -139,3 +139,6 @@
 }
 .jg-blocked p { margin: 0; }
 iframe[data-jg-blocked] { display: none; }
+/* Moduli dei temi disegnati da uno script (es. mappa di Divi): il riquadro copre l'area del modulo */
+[data-jg-cover] { position: relative; min-height: var(--jg-ph-min-height); }
+.jg-blocked.jg-blocked-cover { position: absolute; inset: 0; z-index: 1; margin: 0; }

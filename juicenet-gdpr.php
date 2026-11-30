@@ -8,7 +8,7 @@ Plugin Name: JuiceNet GDPR
 Plugin URI: https://www.juicenet.it/contatti/
 Description: Cookie consent banner by category and service, blocking of non-essential services until consent, consent log and ready-made privacy and cookie policy pages.
 Author: Fabiano Capobianchi
-Version: 1.2.1
+Version: 1.2.2
 Requires at least: 5.0
 Requires PHP: 7.4
 Author URI: https://www.juicenet.it/
@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /* DEFINISCO URL E PATH */
 define( 'JUICENET_GDPR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JUICENET_GDPR_PLUGIN_URL', plugins_url( '/', __FILE__ ) );
-define( 'JUICENET_GDPR_VERSION', '1.2.1' );
+define( 'JUICENET_GDPR_VERSION', '1.2.2' );
 /* DATA DEI TESTI DELLE POLICY (cartella /texts, Y-m-d): da aggiornare ogni volta che cambiano i testi o le voci del catalogo */
 define( 'JUICENET_GDPR_TEXTS_DATE', '2026-11-30' );
 
@@ -106,10 +106,47 @@ function juicenet_gdpr_option( $key ) {
 		'button_color' => '#14a7d0',
 	);
 	$value = get_option( 'juicenet_gdpr_' . $key );
-	if ( '' === (string) $value && isset( $defaults[ $key ] ) ) {
+	if ( isset( $defaults[ $key ] ) && ( '' === (string) $value || juicenet_gdpr_is_default_text( $key, $value ) ) ) {
 		return $defaults[ $key ];
 	}
 	return $value;
+}
+
+/* TESTI DEL BANNER NON PERSONALIZZATI: la pagina di amministrazione propone i testi predefiniti nella lingua di chi la usa,
+   e salvandola finivano nel database come testi fissi (es. "Accetta" anche sul sito in inglese).
+   Un testo uguale a quello predefinito, in inglese o in una delle traduzioni del plugin, segue la lingua del sito.
+   Gli originali inglesi devono restare uguali a quelli di juicenet_gdpr_option(). */
+function juicenet_gdpr_is_default_text( $key, $value ) {
+	static $mos = null;
+	$msgids = array(
+		'testo_banner' => 'This website or the third-party tools it uses rely on cookies that are necessary for its operation and useful for the purposes described in the cookie policy. If you want to know more or deny consent to all or some cookies, see the:',
+		'testo_allow'  => 'Accept',
+		'testo_deny'   => 'Decline',
+		'testo_link'   => 'Read more',
+	);
+	// Testi predefiniti delle versioni precedenti, salvati così da quei siti
+	$legacy = array(
+		'testo_banner' => array( 'Questo sito o gli strumenti terzi da questo utilizzati si avvalgono di cookie necessari al funzionamento ed utili alle finalità illustrate nella cookie policy. Se vuoi saperne di più o negare il consenso a tutti o ad alcuni cookie, consulta la' ),
+	);
+	if ( ! isset( $msgids[ $key ] ) ) { return false; }
+	if ( null === $mos ) {
+		$mos = array();
+		$files = array_merge(
+			(array) glob( JUICENET_GDPR_PLUGIN_DIR . 'languages/juicenet-gdpr-*.mo' ),
+			(array) glob( WP_LANG_DIR . '/plugins/juicenet-gdpr-*.mo' )
+		);
+		foreach ( array_filter( $files ) as $file ) {
+			if ( ! class_exists( 'MO' ) ) { break; }
+			$mo = new MO();
+			if ( $mo->import_from_file( $file ) ) { $mos[] = $mo; }
+		}
+	}
+	$variants = array_merge( array( $msgids[ $key ] ), isset( $legacy[ $key ] ) ? $legacy[ $key ] : array() );
+	foreach ( $mos as $mo ) { $variants[] = $mo->translate( $msgids[ $key ] ); }
+	$norm = function ( $s ) {
+		return rtrim( trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' ) ) ), ':' );
+	};
+	return in_array( $norm( $value ), array_map( $norm, $variants ), true );
 }
 
 /* PAGINE PRIVACY E COOKIE POLICY: l'opzione contiene l'ID della pagina scelta

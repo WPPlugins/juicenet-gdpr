@@ -4,7 +4,7 @@ Tags: gdpr, cookie, consent, privacy policy, cookie policy
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Tick in the admin page every service the site uses. The option "External ifr
 
 == Upgrade Notice ==
 
+= 1.2.2 =
+The Divi Map module shows Google Maps after consent, banner buttons follow the site language, and privacy or cookie pages written by the site can be kept as they are. No action needed.
+
 = 1.2.1 =
 Updated policy texts: legal references for cookies, safeguards for transfers to the United States and all Google Analytics cookies in the cookie table. No action needed.
 
@@ -63,6 +66,11 @@ New banner with consent by category and service, prior blocking, consent log and
 The cookie banner uses vanilla-cookieconsent 3.3.0 by Orest Bida (https://github.com/orestbida/cookieconsent), released under the MIT License. The library and its licence are in vendor/vanilla-cookieconsent/.
 
 == Changelog ==
+
+= 1.2.2 =
+* Divi Map module with Google Maps: placeholder before consent, and the map is shown as soon as Google Maps is accepted (Divi draws it only once, when the page loads).
+* Banner buttons and text follow the site language when they were left at the default text (they were saved in the language of the admin page).
+* New setting for the privacy and cookie pages: untick "Show the plugin text on this page" to keep a page written by the site; the plugin only links to it.
 
 = 1.2.1 =
 * Cookie policy: the categories are described in general terms; legal basis for cookies (Art. 122 of the Italian Privacy Code, Art. 6(1)(a) GDPR, Italian DPA cookie guidelines of 10 June 2021).

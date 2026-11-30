@@ -48,7 +48,7 @@ function juicenet_gdpr_blocked_services() {
 	$services = array();
 	foreach ( juicenet_gdpr_cookie_catalog() as $id => $c ) {
 		if ( empty( $c['consent'] ) || empty( $c['block'] ) || ! in_array( $id, $selected, true ) ) { continue; }
-		$rules = wp_parse_args( $c['block'], array( 'scripts' => array(), 'files' => array(), 'inline' => array(), 'iframes' => array() ) );
+		$rules = wp_parse_args( $c['block'], array( 'scripts' => array(), 'files' => array(), 'inline' => array(), 'iframes' => array(), 'containers' => array() ) );
 		if ( 'matomo' === $id ) {
 			$matomo = juicenet_gdpr_matomo_rule();
 			if ( '' !== $matomo ) { $rules['scripts'][] = $matomo; }

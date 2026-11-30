@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: JuiceNet GDPR 1.2.1\n"
+"Project-Id-Version: JuiceNet GDPR 1.2.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 15:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -773,4 +773,12 @@ msgid ""
 "Cookie consent banner by category and service, blocking of non-essential "
 "services until consent, consent log and ready-made privacy and cookie policy "
 "pages."
+msgstr ""
+
+#: include/adminpage.php:184 include/adminpage.php:189
+msgid "Show the plugin text on this page"
+msgstr ""
+
+#: include/adminpage.php:185 include/adminpage.php:190
+msgid "Untick if the page has its own text: the plugin only links to it and adds nothing."
 msgstr ""

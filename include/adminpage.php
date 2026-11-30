@@ -50,6 +50,10 @@ function juicenet_gdpr_sanitize_page( $value ) {
 	$id = absint( $value );
 	return ( $id && 'page' === get_post_type( $id ) ) ? $id : '';
 }
+/* Casella "mostra il testo del plugin": con la spunta tolta arriva solo il campo nascosto 'off' */
+function juicenet_gdpr_sanitize_on_off( $value ) {
+	return ( 'off' === $value ) ? 'off' : 'on';
+}
 
 /* FUNZIONE CHE REGISTRA LE VARIABILI DEL PLUGIN */
 add_action( 'admin_init', 'juicenet_gdpr_register_settings' );
@@ -59,6 +63,8 @@ function juicenet_gdpr_register_settings() { // whitelist options
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_email_sito', array( 'sanitize_callback' => 'sanitize_email' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_cookie_page', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_page' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_privacy_page', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_page' ) );
+	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_cookie_page_auto', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_on_off' ) );
+	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_privacy_page_auto', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_on_off' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_show_banner', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_checkbox' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_google_analytics_code', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_ga_code' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_link_blank', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_checkbox' ) ); 
@@ -174,10 +180,14 @@ function juicenet_gdpr_update_options_form() {
 		       		<?php esc_html_e( 'If checked, the banner is shown on the website.', 'juicenet-gdpr' ); ?></td>
 				</tr>
 				<tr valign="top">
-		       		<td width="20%"><label><?php esc_html_e( 'Privacy page', 'juicenet-gdpr' ); ?></label></td><td width="80%"><?php wp_dropdown_pages( array( 'name' => 'juicenet_gdpr_privacy_page', 'id' => 'privacy_page', 'selected' => (int) juicenet_gdpr_page_id( 'privacy_page' ), 'show_option_none' => esc_html__( '— Select a page —', 'juicenet-gdpr' ), 'option_none_value' => '' ) ); ?></td>
+		       		<td width="20%"><label><?php esc_html_e( 'Privacy page', 'juicenet-gdpr' ); ?></label></td><td width="80%"><?php wp_dropdown_pages( array( 'name' => 'juicenet_gdpr_privacy_page', 'id' => 'privacy_page', 'selected' => (int) juicenet_gdpr_page_id( 'privacy_page' ), 'show_option_none' => esc_html__( '— Select a page —', 'juicenet-gdpr' ), 'option_none_value' => '' ) ); ?>
+		       		<br><label><input type="hidden" name="juicenet_gdpr_privacy_page_auto" value="off" /><input name="juicenet_gdpr_privacy_page_auto" type="checkbox" value="on" id="privacy_page_auto" <?php checked( juicenet_gdpr_page_auto( 'privacy_page' ) ); ?> /> <?php esc_html_e( 'Show the plugin text on this page', 'juicenet-gdpr' ); ?></label>
+		       		<p class="description"><?php esc_html_e( 'Untick if the page has its own text: the plugin only links to it and adds nothing.', 'juicenet-gdpr' ); ?></p></td>
 				</tr>
 				<tr valign="top">
-		       		<td width="20%"><label><?php esc_html_e( 'Cookie page', 'juicenet-gdpr' ); ?></label></td><td width="80%"><?php wp_dropdown_pages( array( 'name' => 'juicenet_gdpr_cookie_page', 'id' => 'cookie_page', 'selected' => (int) juicenet_gdpr_page_id( 'cookie_page' ), 'show_option_none' => esc_html__( '— Select a page —', 'juicenet-gdpr' ), 'option_none_value' => '' ) ); ?></td>
+		       		<td width="20%"><label><?php esc_html_e( 'Cookie page', 'juicenet-gdpr' ); ?></label></td><td width="80%"><?php wp_dropdown_pages( array( 'name' => 'juicenet_gdpr_cookie_page', 'id' => 'cookie_page', 'selected' => (int) juicenet_gdpr_page_id( 'cookie_page' ), 'show_option_none' => esc_html__( '— Select a page —', 'juicenet-gdpr' ), 'option_none_value' => '' ) ); ?>
+		       		<br><label><input type="hidden" name="juicenet_gdpr_cookie_page_auto" value="off" /><input name="juicenet_gdpr_cookie_page_auto" type="checkbox" value="on" id="cookie_page_auto" <?php checked( juicenet_gdpr_page_auto( 'cookie_page' ) ); ?> /> <?php esc_html_e( 'Show the plugin text on this page', 'juicenet-gdpr' ); ?></label>
+		       		<p class="description"><?php esc_html_e( 'Untick if the page has its own text: the plugin only links to it and adds nothing.', 'juicenet-gdpr' ); ?></p></td>
 				</tr>
 				<tr valign="top">
 					<td width="20%"><label><?php esc_html_e( 'Cookies used by the site', 'juicenet-gdpr' ); ?></label></td>

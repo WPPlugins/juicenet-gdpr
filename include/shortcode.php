@@ -73,6 +73,12 @@ function juicenet_gdpr_cookie_policy($atts){
 }
 
 
+/* TESTO DEL PLUGIN NELLA PAGINA SCELTA: sì, salvo che nelle impostazioni sia stata tolta la casella
+   (opzione 'off'; senza opzione salvata vale sì, come nelle versioni precedenti) */
+function juicenet_gdpr_page_auto( $key ) {
+	return 'off' !== get_option( 'juicenet_gdpr_' . $key . '_auto' );
+}
+
 /* MOSTRA IN AUTOMATICO IL TESTO DELLA POLICY NELLE PAGINE SCELTE NELLE IMPOSTAZIONI.
    Il testo viene aggiunto dopo il contenuto della pagina, a meno che questa non contenga già lo shortcode. */
 add_filter( 'the_content', 'juicenet_gdpr_auto_policy_content', 20 );
@@ -93,6 +99,8 @@ function juicenet_gdpr_auto_policy_content( $content ) {
 	);
 	foreach ( $map as $key => $info ) {
 		if ( $post_id && juicenet_gdpr_page_id( $key ) === (int) $post_id ) {
+			// Pagina con un testo proprio (casella tolta nelle impostazioni): solo destinazione dei link
+			if ( ! juicenet_gdpr_page_auto( $key ) ) { break; }
 			if ( ! has_shortcode( get_post_field( 'post_content', $post_id ), $info[0] ) ) {
 				$content .= call_user_func( $info[1], array() );
 			}

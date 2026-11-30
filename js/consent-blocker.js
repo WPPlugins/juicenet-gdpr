@@ -258,6 +258,9 @@
 		toArray(document.querySelectorAll(ids.map(function (id) { return '[data-jg-placeholder="' + id.replace(/[^a-z0-9_]/g, '') + '"]'; }).join(','))).forEach(function (ph) {
 			ph.parentNode.removeChild(ph);
 		});
+		toArray(document.querySelectorAll(ids.map(function (id) { return '[data-jg-cover="' + id.replace(/[^a-z0-9_]/g, '') + '"]'; }).join(','))).forEach(function (el) {
+			el.removeAttribute('data-jg-cover');
+		});
 	}
 
 	/* Riattiva gli script aggiunti dinamicamente e fermati qui, uno alla volta nell'ordine del documento
@@ -296,6 +299,50 @@
 		if (ids.indexOf('google_analytics') !== -1 && typeof window.juicenetGdprLoadGA === 'function') { window.juicenetGdprLoadGA(); }
 		restoreIframes(ids);
 		restoreScripts(ids);
+		ids.forEach(function (id) {
+			if (has(REINIT, id)) { afterLoad(function () { whenReady(REINIT[id].ready, REINIT[id].run); }); }
+		});
+	}
+
+	/* ---------- moduli dei temi disegnati da uno script del servizio (non da un iframe) ---------- */
+	/* Prima del consenso: riquadro del contenuto bloccato sopra i contenitori indicati nel catalogo ('containers') */
+	function coverContainers() {
+		Object.keys(services).forEach(function (id) {
+			if (accepted[id] || !(services[id].containers || []).length) { return; }
+			toArray(document.querySelectorAll(services[id].containers.join(','))).forEach(function (el) {
+				if (el.hasAttribute('data-jg-cover')) { return; }
+				el.setAttribute('data-jg-cover', id);
+				var ph = placeholder(id, el);
+				ph.className += ' jg-blocked-cover';
+				el.insertBefore(ph, el.firstChild);
+			});
+		});
+	}
+	/* Dopo il consenso: i temi che avviano il modulo una sola volta, al caricamento, lo hanno saltato perché lo script
+	   del servizio era bloccato. Appena lo script è pronto, il modulo viene avviato di nuovo. */
+	var REINIT = {
+		gmaps: {
+			ready: function () { return !!(window.google && window.google.maps && window.google.maps.Map); },
+			run: function () {
+				// Divi, modulo Mappa: solo le mappe non ancora disegnate (Divi salva la mappa in .data('map'))
+				var $ = window.jQuery;
+				if (!$ || typeof window.et_pb_map_init !== 'function') { return; }
+				$('.et_pb_map_container').each(function () {
+					if (!$(this).data('map')) { window.et_pb_map_init($(this)); }
+				});
+			}
+		}
+	};
+	function afterLoad(fn) {
+		if (document.readyState === 'complete') { fn(); } else { window.addEventListener('load', fn); }
+	}
+	/* Esegue fn quando test() è vero: controlla ogni 150 ms, per al massimo 15 secondi */
+	function whenReady(test, fn) {
+		var n = 0;
+		(function tick() {
+			if (test()) { fn(); return; }
+			if (++n < 100) { setTimeout(tick, 150); }
+		})();
 	}
 
 	/* ---------- scelte dal banner ---------- */
@@ -336,6 +383,7 @@
 	accepted = savedServices();
 	consentSignal('default');
 	hidePlaceholders();
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', coverContainers); } else { coverContainers(); }
 	// cookie del vecchio banner (Osano), non più usato
 	document.cookie = 'cookieconsent_status=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=/';
 	/* Chi ha già scelto: riattivazione appena la pagina è pronta, senza aspettare il banner */

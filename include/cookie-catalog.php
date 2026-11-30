@@ -9,6 +9,8 @@
      - scripts / iframes: host[/inizio del percorso] dell'URL in src (es. 'google.com/maps' vale anche per www.google.com/maps)
      - files: nome del file dello script (es. matomo.js), su qualsiasi host
      - inline: testo che riconosce uno script inline
+     - containers: selettori CSS dei moduli dei temi disegnati da uno script del servizio (non da un iframe):
+       prima del consenso vi compare sopra il riquadro del contenuto bloccato (js/consent-blocker.js)
    reCAPTCHA è tecnico e non viene bloccato: serve a proteggere i moduli (legittimo interesse del titolare). */
 function juicenet_gdpr_cookie_categories() {
 	return array(
@@ -51,7 +53,7 @@ function juicenet_gdpr_cookie_catalog() {
 		'meta_pixel' => array( 'cat' => 'marketing', 'label' => 'Meta Pixel', 'names' => array( '_fbp', '_fbc' ), 'provider' => 'Meta', 'policy' => 'meta', 'purpose' => __( 'Measurement of advertising campaigns and ads based on interests', 'juicenet-gdpr' ), 'duration' => __( '90 days', 'juicenet-gdpr' ), 'consent' => true, 'block' => array( 'scripts' => array( 'connect.facebook.net' ), 'inline' => array( 'fbq(', 'connect.facebook.net' ), 'iframes' => array() ) ),
 		'youtube'    => array( 'cat' => 'media', 'label' => __( 'YouTube videos', 'juicenet-gdpr' ), 'names' => array( 'YSC', 'VISITOR_INFO1_LIVE' ), 'provider' => 'Google (YouTube)', 'policy' => 'google', 'purpose' => __( 'Embedded videos', 'juicenet-gdpr' ), 'duration' => __( 'Session to 6 months', 'juicenet-gdpr' ), 'consent' => true, 'block' => array( 'scripts' => array( 'youtube.com/iframe_api', 'youtube.com/player_api' ), 'inline' => array(), 'iframes' => array( 'youtube.com/embed', 'youtube-nocookie.com' ) ) ),
 		'vimeo'      => array( 'cat' => 'media', 'label' => __( 'Vimeo videos', 'juicenet-gdpr' ), 'names' => array( 'vuid' ), 'provider' => 'Vimeo', 'policy' => 'vimeo', 'purpose' => __( 'Embedded videos', 'juicenet-gdpr' ), 'duration' => __( '2 years', 'juicenet-gdpr' ), 'consent' => true, 'block' => array( 'scripts' => array( 'player.vimeo.com/api' ), 'inline' => array(), 'iframes' => array( 'player.vimeo.com' ) ) ),
-		'gmaps'      => array( 'cat' => 'media', 'label' => __( 'Google Maps', 'juicenet-gdpr' ), 'names' => array( 'NID' ), 'provider' => 'Google', 'policy' => 'google', 'purpose' => __( 'Embedded maps', 'juicenet-gdpr' ), 'duration' => __( 'Up to 6 months', 'juicenet-gdpr' ), 'consent' => true, 'block' => array( 'scripts' => array( 'maps.googleapis.com/maps/api/js' ), 'inline' => array(), 'iframes' => array( 'google.com/maps', 'maps.google.com' ) ) ),
+		'gmaps'      => array( 'cat' => 'media', 'label' => __( 'Google Maps', 'juicenet-gdpr' ), 'names' => array( 'NID' ), 'provider' => 'Google', 'policy' => 'google', 'purpose' => __( 'Embedded maps', 'juicenet-gdpr' ), 'duration' => __( 'Up to 6 months', 'juicenet-gdpr' ), 'consent' => true, 'block' => array( 'scripts' => array( 'maps.googleapis.com/maps/api/js' ), 'inline' => array(), 'iframes' => array( 'google.com/maps', 'maps.google.com' ), 'containers' => array( '.et_pb_map_container' ) ) ),
 		'recaptcha'  => array( 'cat' => 'technical', 'label' => 'Google reCAPTCHA', 'names' => array( '_GRECAPTCHA' ), 'provider' => 'Google', 'policy' => 'google', 'purpose' => __( 'Protection of forms from spam and abuse', 'juicenet-gdpr' ), 'duration' => __( '6 months', 'juicenet-gdpr' ), 'consent' => false ),
 	);
 }
