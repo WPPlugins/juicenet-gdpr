@@ -10,9 +10,10 @@
 	--jg-policy-soft: color-mix(in srgb, currentColor 5%, transparent);   /* sfondo delle intestazioni */
 	--jg-policy-h2-scale: .8;   /* titoli di sezione: 80% della dimensione degli H2 del tema (1 = uguali) */
 	--jg-policy-table-size: .92em; /* dimensione del testo delle tabelle */
+	--jg-policy-space-bottom: 3em; /* spazio tra la fine della policy e il footer del sito */
 }
 
-#juice_policy { margin: 2em 0 0; }
+#juice_policy { margin: 2em 0 0; padding-bottom: var(--jg-policy-space-bottom); }
 
 /* Spaziature dei blocchi di testo (le dimensioni restano quelle del tema) */
 #juice_policy h2, #juice_policy h3 { margin: 1.6em 0 .5em; }

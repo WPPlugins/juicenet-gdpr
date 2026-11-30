@@ -68,7 +68,6 @@
 }
 /* Font del banner: quello del tema (classe aggiunta dal plugin se scelto nell'admin) */
 .jg-font-theme #cc-main { font-family: inherit; }
-#cc-main a { text-decoration: underline; }
 #cc-main button:focus-visible,
 #cc-main a:focus-visible,
 #cc-main input:focus-visible + .toggle__icon { outline: 3px solid var(--jg-focus); outline-offset: 2px; }

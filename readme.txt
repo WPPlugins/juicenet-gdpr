@@ -4,7 +4,7 @@ Tags: gdpr, cookie, consent, privacy policy, cookie policy
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Tick in the admin page every service the site uses. The option "External ifr
 
 == Upgrade Notice ==
 
+= 1.2.1 =
+Updated policy texts: legal references for cookies, safeguards for transfers to the United States and all Google Analytics cookies in the cookie table. No action needed.
+
 = 1.2.0 =
 New banner with consent by category and service, prior blocking, consent log and new policy texts. After updating, tick the services the site uses in the plugin page. Visitors will see the banner once more.
 
@@ -60,6 +63,14 @@ New banner with consent by category and service, prior blocking, consent log and
 The cookie banner uses vanilla-cookieconsent 3.3.0 by Orest Bida (https://github.com/orestbida/cookieconsent), released under the MIT License. The library and its licence are in vendor/vanilla-cookieconsent/.
 
 == Changelog ==
+
+= 1.2.1 =
+* Cookie policy: the categories are described in general terms; legal basis for cookies (Art. 122 of the Italian Privacy Code, Art. 6(1)(a) GDPR, Italian DPA cookie guidelines of 10 June 2021).
+* Privacy policy: transfers to the United States based on the EU-US Data Privacy Framework or standard contractual clauses.
+* Cookie table: _gid and _gat* listed with the other Google Analytics cookies.
+* "Last updated" date of the policies calculated for each site from the plugin texts and the policy settings.
+* Space between the end of the policy and the site footer (CSS variable --jg-policy-space-bottom).
+* Banner links are no longer always underlined: they are bold and underlined on hover.
 
 = 1.2.0 =
 * New cookie banner (vanilla-cookieconsent 3.3.0, replaces Osano cookieconsent) with consent by category and by service.

@@ -40,7 +40,7 @@ Se cambiate lo sfondo dal tema, cambiate anche il colore del testo: il calcolo a
 | `--jg-bg` | colore dell'admin | sfondo del banner e del pannello |
 | `--jg-text` | calcolato dall'admin | testo |
 | `--jg-text-soft` | `var(--jg-text)` | descrizioni e testo secondario |
-| `--jg-link` | `var(--jg-text)` | link nel testo (sempre sottolineati) |
+| `--jg-link` | `var(--jg-text)` | link nel testo (in grassetto, sottolineati al passaggio del mouse) |
 | `--jg-btn-bg` | colore dell'admin | sfondo dei pulsanti |
 | `--jg-btn-text` | calcolato dall'admin | testo dei pulsanti |
 | `--jg-btn-border` | `var(--jg-btn-bg)` | bordo dei pulsanti |
@@ -97,6 +97,7 @@ Il testo della privacy e della cookie policy usa font, colori e dimensioni del t
 | `--jg-policy-soft` | 5% del colore del testo | sfondo delle intestazioni delle tabelle |
 | `--jg-policy-h2-scale` | `.8` | titoli di sezione rispetto agli H2 del tema (`1` = uguali) |
 | `--jg-policy-table-size` | `.92em` | dimensione del testo delle tabelle |
+| `--jg-policy-space-bottom` | `3em` | spazio tra la fine della policy e il footer del sito |
 
 ## Per gli sviluppatori
 

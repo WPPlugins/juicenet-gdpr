@@ -65,7 +65,7 @@ function juicenet_gdpr_sanitize_cookies( $value ) {
 /* GOOGLE ANALYTICS come voce del catalogo, solo se il codice è impostato nell'admin */
 function juicenet_gdpr_ga_entry() {
 	if ( '' === (string) get_option( 'juicenet_gdpr_google_analytics_code' ) ) { return array(); }
-	return array( 'cat' => 'analytics', 'label' => 'Google Analytics', 'names' => array( '_ga', '_ga_*' ), 'provider' => 'Google', 'policy' => 'google', 'purpose' => __( 'Statistics on the use of the site', 'juicenet-gdpr' ), 'duration' => __( 'Up to 2 years', 'juicenet-gdpr' ), 'consent' => true );
+	return array( 'cat' => 'analytics', 'label' => 'Google Analytics', 'names' => array( '_ga', '_ga_*', '_gid', '_gat*' ), 'provider' => 'Google', 'policy' => 'google', 'purpose' => __( 'Statistics on the use of the site', 'juicenet-gdpr' ), 'duration' => __( '1 minute to 2 years', 'juicenet-gdpr' ), 'consent' => true );
 }
 
 /* VOCI IN USO SUL SITO: Google Analytics (se configurato) e servizi spuntati nell'admin */
