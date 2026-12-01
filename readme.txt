@@ -4,7 +4,7 @@ Tags: gdpr, cookie, consent, privacy policy, cookie policy
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Tick in the admin page every service the site uses. The option "External ifr
 
 == Upgrade Notice ==
 
+= 1.2.5 =
+New optional colours for description text and buttons (also on hover), and a lighter cookie preferences panel on dark banners.
+
 = 1.2.4 =
 New service Revive Adserver: ads and their cookie are blocked until Marketing consent. Tick it in the plugin page if the site shows ads from a Revive Adserver.
 
@@ -72,6 +75,11 @@ New banner with consent by category and service, prior blocking, consent log and
 The cookie banner uses vanilla-cookieconsent 3.3.0 by Orest Bida (https://github.com/orestbida/cookieconsent), released under the MIT License. The library and its licence are in vendor/vanilla-cookieconsent/.
 
 == Changelog ==
+
+= 1.2.5 =
+* New optional colours in the plugin page: description text, button text, button background and button text on hover. Left empty, they stay automatic as before.
+* Cookie preferences: category blocks are a light tint of the text colour, so they adapt to light and dark banners; toggles and accordion arrows have a light knob also on dark banners.
+* Italian: the default banner title is now "Informativa".
 
 = 1.2.4 =
 * New service Revive Adserver (Marketing): the ads of any Revive Adserver (asynchronous JavaScript tag, JavaScript tag and iframe tag) and its OAID cookie are blocked until consent; ad spaces show the blocked content placeholder and ads appear as soon as Marketing is accepted, without reloading the page.

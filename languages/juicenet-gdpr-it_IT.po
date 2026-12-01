@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the JuiceNet GDPR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: JuiceNet GDPR 1.2.4\n"
+"Project-Id-Version: JuiceNet GDPR 1.2.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 14:40+0100\n"
 "PO-Revision-Date: 2026-11-28 10:00+0100\n"
@@ -66,6 +66,25 @@ msgid ""
 msgstr ""
 "Il colore del testo del banner e dei pulsanti viene scelto in automatico "
 "(bianco o nero) per il contrasto migliore."
+
+msgid "Description text color"
+msgstr "Colore del testo delle descrizioni"
+
+msgid "Button text color"
+msgstr "Colore del testo dei pulsanti"
+
+msgid "Button color on hover"
+msgstr "Colore dei pulsanti al passaggio del mouse"
+
+msgid "Button text color on hover"
+msgstr "Colore del testo dei pulsanti al passaggio del mouse"
+
+msgid ""
+"Leave these colours empty to keep the automatic ones. Check that the text "
+"stays readable on its background (contrast of at least 4.5:1)."
+msgstr ""
+"Lascia vuoti questi colori per usare quelli automatici. Controlla che il "
+"testo resti leggibile sul suo sfondo (contrasto di almeno 4,5:1)."
 
 msgid "Banner layout"
 msgstr "Layout del banner"
@@ -284,7 +303,7 @@ msgid "All the details are in the cookie policy:"
 msgstr "Tutti i dettagli sono nella cookie policy:"
 
 msgid "Cookies used on the website!"
-msgstr "Cookie utilizzati su questo sito!"
+msgstr "Informativa"
 
 msgid "Manage preferences"
 msgstr "Gestisci preferenze"

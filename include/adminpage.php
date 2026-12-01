@@ -74,6 +74,10 @@ function juicenet_gdpr_register_settings() { // whitelist options
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_testo_banner', array( 'sanitize_callback' => 'wp_kses_post' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_popup_color', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_color' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_button_color', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_color' ) );
+	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_description_color', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_color' ) );
+	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_button_text_color', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_color' ) );
+	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_button_hover_color', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_color' ) );
+	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_button_hover_text_color', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_color' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_banner_layout', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_banner_layout' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_banner_position', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_banner_position' ) );
 	register_setting( 'juicenet_gdpr_settings_group', 'juicenet_gdpr_banner_side', array( 'sanitize_callback' => 'juicenet_gdpr_sanitize_banner_side' ) );
@@ -146,6 +150,21 @@ function juicenet_gdpr_update_options_form() {
 		       		<td width="20%"><label><?php esc_html_e( 'Popup button color', 'juicenet-gdpr' ); ?></label></td><td width="80%"><input name="juicenet_gdpr_button_color" type="text" id="button_color" class="jg-color" data-default-color="#14a7d0" value="<?php echo esc_attr( $button_color ); ?>" />
 		       		<p class="description"><?php esc_html_e( 'The text colour of the banner and of the buttons is chosen automatically (white or black) for the best contrast.', 'juicenet-gdpr' ); ?></p></td>
 				</tr>
+				<?php
+				$jg_text_colors = array(
+					'description_color'       => __( 'Description text color', 'juicenet-gdpr' ),
+					'button_text_color'       => __( 'Button text color', 'juicenet-gdpr' ),
+					'button_hover_color'      => __( 'Button color on hover', 'juicenet-gdpr' ),
+					'button_hover_text_color' => __( 'Button text color on hover', 'juicenet-gdpr' ),
+				);
+				foreach ( $jg_text_colors as $key => $label ) :
+				?>
+				<tr valign="top">
+					<td width="20%"><label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label></td>
+					<td width="80%"><input name="juicenet_gdpr_<?php echo esc_attr( $key ); ?>" type="text" id="<?php echo esc_attr( $key ); ?>" class="jg-color" value="<?php echo esc_attr( get_option( 'juicenet_gdpr_' . $key ) ); ?>" />
+					<?php if ( 'button_hover_text_color' === $key ) : ?><p class="description"><?php esc_html_e( 'Leave these colours empty to keep the automatic ones. Check that the text stays readable on its background (contrast of at least 4.5:1).', 'juicenet-gdpr' ); ?></p><?php endif; ?></td>
+				</tr>
+				<?php endforeach; ?>
 				<?php
 				$jg_selects = array(
 					'layout'   => array( __( 'Banner layout', 'juicenet-gdpr' ), juicenet_gdpr_banner_layouts() ),

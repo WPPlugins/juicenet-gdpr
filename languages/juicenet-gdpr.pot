@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: JuiceNet GDPR 1.2.4\n"
+"Project-Id-Version: JuiceNet GDPR 1.2.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 15:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -77,6 +77,28 @@ msgstr ""
 msgid ""
 "The text colour of the banner and of the buttons is chosen automatically "
 "(white or black) for the best contrast."
+msgstr ""
+
+#: include/adminpage.php
+msgid "Description text color"
+msgstr ""
+
+#: include/adminpage.php
+msgid "Button text color"
+msgstr ""
+
+#: include/adminpage.php
+msgid "Button color on hover"
+msgstr ""
+
+#: include/adminpage.php
+msgid "Button text color on hover"
+msgstr ""
+
+#: include/adminpage.php
+msgid ""
+"Leave these colours empty to keep the automatic ones. Check that the text "
+"stays readable on its background (contrast of at least 4.5:1)."
 msgstr ""
 
 #: include/adminpage.php:145

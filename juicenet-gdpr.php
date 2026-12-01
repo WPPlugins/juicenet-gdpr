@@ -8,7 +8,7 @@ Plugin Name: JuiceNet GDPR
 Plugin URI: https://www.juicenet.it/contatti/
 Description: Cookie consent banner by category and service, blocking of non-essential services until consent, consent log and ready-made privacy and cookie policy pages.
 Author: Fabiano Capobianchi
-Version: 1.2.4
+Version: 1.2.5
 Requires at least: 5.0
 Requires PHP: 7.4
 Author URI: https://www.juicenet.it/
@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /* DEFINISCO URL E PATH */
 define( 'JUICENET_GDPR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JUICENET_GDPR_PLUGIN_URL', plugins_url( '/', __FILE__ ) );
-define( 'JUICENET_GDPR_VERSION', '1.2.4' );
+define( 'JUICENET_GDPR_VERSION', '1.2.5' );
 /* DATA DEI TESTI DELLE POLICY (cartella /texts, Y-m-d): da aggiornare ogni volta che cambiano i testi o le voci del catalogo */
 define( 'JUICENET_GDPR_TEXTS_DATE', '2026-11-30' );
 

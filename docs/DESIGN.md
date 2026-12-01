@@ -11,6 +11,7 @@ Nell'admin, alla voce **JuiceNet GDPR → Stile per i grafici**, ci sono tutte l
 Dall'admin, nella pagina **JuiceNet GDPR**, si sceglie:
 
 - **Colore** di sfondo del banner e dei pulsanti, con il selettore colore di WordPress. Il colore del testo (bianco o quasi nero) viene scelto in automatico per avere il contrasto migliore.
+- **Colori del testo** (facoltativi): testo delle descrizioni, testo dei pulsanti, colore e testo dei pulsanti al passaggio del mouse. Se li lasciate vuoti restano automatici; se li scegliete, controllate il contrasto.
 - **Layout** del banner: box, box largo, nuvola, barra.
 - **Posizione** del banner. Con la barra contano solo "in alto" e "in basso".
 - **Lato del pulsante "Preferenze cookie"**: in basso a sinistra o a destra.
@@ -39,12 +40,12 @@ Se cambiate lo sfondo dal tema, cambiate anche il colore del testo: il calcolo a
 |---|---|---|
 | `--jg-bg` | colore dell'admin | sfondo del banner e del pannello |
 | `--jg-text` | calcolato dall'admin | testo |
-| `--jg-text-soft` | `var(--jg-text)` | descrizioni e testo secondario |
+| `--jg-text-soft` | colore dell'admin o `var(--jg-text)` | descrizioni e testo secondario |
 | `--jg-link` | `var(--jg-text)` | link nel testo (in grassetto, sottolineati al passaggio del mouse) |
 | `--jg-btn-bg` | colore dell'admin | sfondo dei pulsanti |
-| `--jg-btn-text` | calcolato dall'admin | testo dei pulsanti |
+| `--jg-btn-text` | colore dell'admin o calcolato | testo dei pulsanti |
 | `--jg-btn-border` | `var(--jg-btn-bg)` | bordo dei pulsanti |
-| `--jg-btn-hover-bg` / `--jg-btn-hover-text` | testo e sfondo invertiti | pulsanti al passaggio del mouse |
+| `--jg-btn-hover-bg` / `--jg-btn-hover-text` | testo e sfondo invertiti (sfondo e testo si possono scegliere dall'admin) | pulsanti al passaggio del mouse |
 | `--jg-toggle-on` | `var(--jg-btn-bg)` | interruttori delle categorie attivi |
 | `--jg-focus` | `var(--jg-btn-bg)` | contorno di focus da tastiera |
 | `--jg-radius` | `.5rem` | angoli del banner e del pannello |
@@ -54,7 +55,7 @@ Se cambiate lo sfondo dal tema, cambiate anche il colore del testo: il calcolo a
 
 **Accetta**, **Rifiuta** e **Gestisci preferenze** hanno volutamente lo stesso stile: il Garante chiede che rifiutare non sia meno evidente di accettare. Non differenziateli.
 
-Se lo sfondo del banner è scuro, il plugin aggiunge la classe `cc--darkmode` a `<html>`: la libreria usa i suoi colori scuri per i dettagli (blocchi delle categorie, separatori). Se lo sfondo scuro lo impostate dal tema, aggiungete voi la classe con il filtro `juicenet_gdpr_html_classes` (vedi sotto).
+Se lo sfondo del banner è scuro, il plugin aggiunge la classe `cc--darkmode` a `<html>`: la libreria usa i suoi colori scuri per i dettagli (interruttori, barra di scorrimento). I blocchi delle categorie e i separatori invece sono una velatura del colore del testo, quindi si adattano da soli a sfondi chiari e scuri. Se lo sfondo scuro lo impostate dal tema, aggiungete voi la classe con il filtro `juicenet_gdpr_html_classes` (vedi sotto).
 
 Per dettagli che le variabili `--jg-*` non coprono, potete usare le variabili della libreria (`--cc-*`, elencate in `vendor/vanilla-cookieconsent/cookieconsent.css` e nella documentazione della libreria su cookieconsent.orestbida.com) su `#cc-main`, oppure le sue classi (`#cc-main .cm`, `.cm__title`, `.cm__btn`, `.pm`, ...).
 

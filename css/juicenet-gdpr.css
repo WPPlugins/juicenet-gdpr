@@ -66,6 +66,22 @@
 	--cc-footer-bg: var(--jg-bg);
 	--cc-footer-color: var(--jg-text-soft);
 }
+/* Blocchi delle categorie: velatura che si adatta a qualsiasi sfondo */
+#cc-main {
+	--cc-cookie-category-block-bg:                color-mix(in srgb, currentColor 8%, transparent);
+	--cc-cookie-category-block-border:            transparent;
+	--cc-cookie-category-block-hover-bg:          color-mix(in srgb, currentColor 14%, transparent);
+	--cc-cookie-category-block-hover-border:      transparent;
+	--cc-section-category-border:                 color-mix(in srgb, currentColor 14%, transparent);
+	--cc-cookie-category-expanded-block-hover-bg: color-mix(in srgb, currentColor 14%, transparent);
+	/* Interruttori: cerchio chiaro anche con lo sfondo scuro; la X e la spunta prendono il colore della barra */
+	--cc-toggle-on-knob-bg:                       #ffffff;
+	--cc-toggle-off-knob-bg:                      #ffffff;
+	--cc-toggle-readonly-knob-bg:                 #ffffff;
+}
+/* Frecce degli accordion delle categorie: cerchio chiaro come gli interruttori, freccia del colore della barra */
+#cc-main .pm__section--expandable .pm__section-arrow { background: #ffffff; }
+#cc-main .pm__section--expandable .pm__section-arrow svg { stroke: var(--cc-toggle-readonly-bg); }
 /* Font del banner: quello del tema (classe aggiunta dal plugin se scelto nell'admin) */
 .jg-font-theme #cc-main { font-family: inherit; }
 #cc-main button:focus-visible,

@@ -203,18 +203,30 @@ function juicenet_gdpr_banner_styles() {
 	juicenet_gdpr_banner_scripts();
 }
 
-/* Colori dell'admin come variabili: il testo (bianco o quasi nero) è scelto per contrasto con lo sfondo */
+/* Colori dell'admin come variabili: il testo (bianco o quasi nero) è scelto per contrasto con lo sfondo.
+   I colori del testo delle descrizioni, del testo dei pulsanti e dei pulsanti in hover (sfondo e testo) sono facoltativi: se vuoti restano automatici. */
 function juicenet_gdpr_banner_colors() {
 	$bg  = sanitize_hex_color( juicenet_gdpr_option( 'popup_color' ) );
 	$btn = sanitize_hex_color( juicenet_gdpr_option( 'button_color' ) );
 	$bg  = $bg ? $bg : '#252e39';
 	$btn = $btn ? $btn : '#14a7d0';
-	return array(
+	$btn_text = sanitize_hex_color( (string) get_option( 'juicenet_gdpr_button_text_color' ) );
+	$colors   = array(
 		'bg'       => $bg,
 		'text'     => juicenet_gdpr_text_color( $bg ),
 		'btn-bg'   => $btn,
-		'btn-text' => juicenet_gdpr_text_color( $btn ),
+		'btn-text' => $btn_text ? $btn_text : juicenet_gdpr_text_color( $btn ),
 	);
+	$optional = array(
+		'text-soft'      => 'description_color',
+		'btn-hover-bg'   => 'button_hover_color',
+		'btn-hover-text' => 'button_hover_text_color',
+	);
+	foreach ( $optional as $name => $key ) {
+		$value = sanitize_hex_color( (string) get_option( 'juicenet_gdpr_' . $key ) );
+		if ( $value ) { $colors[ $name ] = $value; }
+	}
+	return $colors;
 }
 
 /* CLASSI SU <html> per lo schema scuro della libreria, il font e il lato del pulsante preferenze (codice JS inline) */
