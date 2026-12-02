@@ -4,7 +4,7 @@ Tags: gdpr, cookie, consent, privacy policy, cookie policy
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ No. Tick in the admin page every service the site uses. The option "External ifr
 
 == Upgrade Notice ==
 
+= 1.2.6 =
+Lighter separator lines in the cookie banner and preferences panel, and the "services have changed" message on its own line.
+
 = 1.2.5 =
 New optional colours for description text and buttons (also on hover), and a lighter cookie preferences panel on dark banners.
 
@@ -75,6 +78,10 @@ New banner with consent by category and service, prior blocking, consent log and
 The cookie banner uses vanilla-cookieconsent 3.3.0 by Orest Bida (https://github.com/orestbida/cookieconsent), released under the MIT License. The library and its licence are in vendor/vanilla-cookieconsent/.
 
 == Changelog ==
+
+= 1.2.6 =
+* Cookie banner and preferences panel: separator lines (header, footer, sections, buttons, tables) are a light tint of the text colour, so they adapt to light and dark banners.
+* The message shown when the services used by the site have changed is now on its own line, separated from the banner text.
 
 = 1.2.5 =
 * New optional colours in the plugin page: description text, button text, button background and button text on hover. Left empty, they stay automatic as before.

@@ -132,7 +132,7 @@ function juicenet_gdpr_banner_config() {
 				'acceptNecessaryBtn' => esc_html( juicenet_gdpr_option( 'testo_deny' ) ),
 				'showPreferencesBtn' => esc_html__( 'Manage preferences', 'juicenet-gdpr' ),
 				'closeIconLabel'     => esc_html__( 'Decline all and close', 'juicenet-gdpr' ),
-				'revisionMessage'    => '<p>' . esc_html__( 'The services used by the site have changed since your last choice: please choose again.', 'juicenet-gdpr' ) . '</p>',
+				'revisionMessage'    => '<span class="jg-revision">' . esc_html__( 'The services used by the site have changed since your last choice: please choose again.', 'juicenet-gdpr' ) . '</span> ',
 			),
 			'preferencesModal' => array(
 				'title'               => esc_html__( 'Cookie preferences', 'juicenet-gdpr' ),

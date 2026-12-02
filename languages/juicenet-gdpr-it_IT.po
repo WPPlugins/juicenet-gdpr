@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the JuiceNet GDPR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: JuiceNet GDPR 1.2.5\n"
+"Project-Id-Version: JuiceNet GDPR 1.2.6\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 14:40+0100\n"
 "PO-Revision-Date: 2026-11-28 10:00+0100\n"
